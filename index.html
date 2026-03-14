@@ -5,470 +5,512 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guía de Biología para Enfermería</title>
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, -apple-system, sans-serif; background: #f5f4f0; color: #1a1a1a; min-height: 100vh; }
-
-.topbar { background: #3C3489; color: #EEEDFE; padding: 18px 24px; }
-.topbar h1 { font-size: 20px; font-weight: 500; }
-.topbar p { font-size: 13px; opacity: 0.8; margin-top: 4px; }
-
-.container { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
-
-.topic-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
-.topic-btn {
-  padding: 6px 14px; border-radius: 20px; border: 1px solid #ccc;
-  background: #fff; cursor: pointer; font-size: 13px; color: #555; transition: all 0.15s;
-}
-.topic-btn.active { background: #3C3489; color: #EEEDFE; border-color: #3C3489; }
-.topic-btn:hover:not(.active) { background: #f0effe; border-color: #534AB7; color: #3C3489; }
-
-.topic-section { display: none; }
-.topic-section.active { display: block; }
-
-.section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0; }
-.section-num { width: 40px; height: 40px; border-radius: 50%; background: #EEEDFE; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #3C3489; flex-shrink: 0; }
-.section-title { font-size: 20px; font-weight: 600; color: #1a1a1a; }
-
-.card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
-.card-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #534AB7; margin-bottom: 10px; }
-
-.concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 8px; }
-.concept-item { background: #f7f6ff; border-radius: 8px; padding: 12px; text-align: center; }
-.concept-item .icon { font-size: 22px; margin-bottom: 6px; }
-.concept-item .name { font-size: 13px; font-weight: 600; color: #2a2a2a; }
-.concept-item .desc { font-size: 11px; color: #666; margin-top: 3px; }
-
-.key-fact { background: #EEEDFE; border-left: 3px solid #534AB7; border-radius: 0 8px 8px 0; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; color: #3C3489; }
-
-.ph-bar { height: 28px; border-radius: 14px; background: linear-gradient(to right, #E24B4A, #EF9F27, #97C459, #1D9E75, #378ADD); position: relative; margin-bottom: 8px; }
-.ph-labels { display: flex; justify-content: space-between; font-size: 12px; color: #666; }
-.ph-marker { position: absolute; top: -6px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
-.ph-marker .dot { width: 12px; height: 12px; border-radius: 50%; background: #26215C; border: 2px solid white; margin-top: 6px; }
-.ph-needle { width: 2px; height: 28px; background: #26215C; }
-.ph-tag { font-size: 11px; font-weight: 600; color: #26215C; background: #EEEDFE; padding: 2px 6px; border-radius: 4px; margin-top: 4px; white-space: nowrap; }
-
-.bio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-.bio-card { border-radius: 8px; padding: 12px; }
-.bio-card.carb { background: #FAEEDA; } .bio-card.carb .bio-name { color: #633806; } .bio-card.carb .bio-fn { color: #854F0B; }
-.bio-card.lip { background: #E1F5EE; } .bio-card.lip .bio-name { color: #085041; } .bio-card.lip .bio-fn { color: #0F6E56; }
-.bio-card.prot { background: #EEEDFE; } .bio-card.prot .bio-name { color: #3C3489; } .bio-card.prot .bio-fn { color: #534AB7; }
-.bio-card.acid { background: #E6F1FB; } .bio-card.acid .bio-name { color: #0C447C; } .bio-card.acid .bio-fn { color: #185FA5; }
-.bio-card .bio-name { font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-.bio-card .bio-fn { font-size: 12px; }
-
-.transport-viz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-.transport-item { text-align: center; padding: 12px 8px; background: #f7f6ff; border-radius: 8px; }
-.transport-item .t-name { font-size: 13px; font-weight: 600; color: #2a2a2a; margin-bottom: 6px; }
-.t-arrow { font-size: 22px; margin: 6px 0; }
-.transport-item .t-desc { font-size: 11px; color: #555; }
-
-.tissue-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0; }
-.tissue-item { padding: 12px; border-radius: 8px; border: 1px solid #e0e0e0; background: #fff; }
-.tissue-name { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
-.tissue-ex { font-size: 12px; color: #666; }
-
-.system-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
-.system-item:last-child { border-bottom: none; }
-.sys-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
-.sys-name { font-size: 14px; font-weight: 600; color: #1a1a1a; }
-.sys-fn { font-size: 12px; color: #666; margin-top: 2px; }
-
-.homeo-loop { display: flex; align-items: center; justify-content: center; gap: 0; flex-wrap: wrap; margin: 12px 0; }
-.homeo-box { background: #f5f4f0; border-radius: 8px; padding: 10px 14px; text-align: center; font-size: 13px; font-weight: 500; color: #1a1a1a; }
-.homeo-arrow { font-size: 20px; color: #888; padding: 0 6px; }
-
-.btn { padding: 8px 16px; border-radius: 8px; border: 1px solid #ccc; background: #f5f4f0; cursor: pointer; font-size: 13px; color: #333; transition: all 0.15s; }
-.btn:hover { background: #e8e7ff; border-color: #534AB7; color: #3C3489; }
-.btn.primary { background: #3C3489; color: #EEEDFE; border-color: #3C3489; }
-.btn.primary:hover { background: #534AB7; }
-
-.quiz-q { font-size: 15px; font-weight: 600; color: #1a1a1a; margin-bottom: 14px; }
-.quiz-options { display: flex; flex-direction: column; gap: 8px; }
-.quiz-opt { padding: 11px 14px; border-radius: 8px; border: 1px solid #ddd; background: #fafafa; cursor: pointer; font-size: 14px; color: #1a1a1a; transition: all 0.15s; text-align: left; }
-.quiz-opt:hover:not(.disabled) { background: #f0effe; border-color: #534AB7; }
-.quiz-opt.correct { background: #EAF3DE; border-color: #3B6D11; color: #27500A; }
-.quiz-opt.wrong { background: #FCEBEB; border-color: #A32D2D; color: #791F1F; }
-.quiz-opt.disabled { pointer-events: none; }
-.quiz-feedback { margin-top: 10px; font-size: 13px; padding: 10px 14px; border-radius: 8px; display: none; }
-.quiz-feedback.show { display: block; }
-.quiz-feedback.ok { background: #EAF3DE; color: #27500A; }
-.quiz-feedback.fail { background: #FCEBEB; color: #791F1F; }
-.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
-.quiz-progress { font-size: 12px; color: #666; }
-.score-box { text-align: center; padding: 1.5rem; }
-.score-num { font-size: 52px; font-weight: 700; color: #534AB7; }
-.score-label { font-size: 14px; color: #666; margin-top: 6px; }
-.score-msg { font-size: 15px; color: #1a1a1a; margin-top: 14px; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#f7f6f2;color:#1a1a1a;line-height:1.7}
+.topbar{background:#3C3489;padding:28px 24px;text-align:center}
+.topbar h1{font-size:26px;color:#fff;font-weight:700;margin-bottom:6px}
+.topbar p{font-size:14px;color:#CECBF6}
+.nav-wrap{background:#fff;border-bottom:1px solid #e0e0e0;position:sticky;top:0;z-index:100;padding:10px 16px}
+.topic-nav{display:flex;flex-wrap:wrap;gap:6px;max-width:820px;margin:0 auto}
+.topic-btn{padding:5px 12px;border-radius:20px;border:1px solid #ccc;background:#f7f6f2;cursor:pointer;font-size:12px;font-family:system-ui,sans-serif;color:#555;transition:all .15s}
+.topic-btn.active{background:#3C3489;color:#fff;border-color:#3C3489}
+.topic-btn:hover:not(.active){background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+.container{max-width:820px;margin:0 auto;padding:28px 16px}
+h2{font-size:22px;color:#3C3489;margin-bottom:12px;font-weight:700;border-bottom:2px solid #EEEDFE;padding-bottom:8px}
+h3{font-size:17px;color:#1a1a1a;margin:20px 0 8px;font-weight:700;font-family:system-ui,sans-serif}
+h4{font-size:13px;color:#534AB7;margin:14px 0 6px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-family:system-ui,sans-serif}
+p{font-size:15px;margin-bottom:12px;color:#222}
+ul,ol{margin:8px 0 14px 24px}
+li{font-size:15px;margin-bottom:6px;color:#222}
+strong{color:#1a1a1a}
+.keyfact{background:#EEEDFE;border-left:4px solid #534AB7;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:15px;color:#3C3489;font-style:italic}
+.clinical{background:#E1F5EE;border-left:4px solid #1D9E75;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0}
+.clinical .cl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#0F6E56;font-family:system-ui,sans-serif;margin-bottom:6px}
+.clinical p{font-size:14px;color:#085041;margin:0}
+.warning{background:#FAEEDA;border-left:4px solid #EF9F27;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:#633806}
+.info-box{background:#E6F1FB;border-left:4px solid #378ADD;border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:#0C447C}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.col-box{border-radius:8px;padding:14px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-family:system-ui,sans-serif;font-size:14px}
+thead th{background:#3C3489;color:#fff;padding:9px 12px;text-align:left;font-weight:600}
+tbody tr:nth-child(even){background:#f7f6f2}
+tbody td{padding:8px 12px;border-bottom:1px solid #e8e8e8;color:#222}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.section-num{width:44px;height:44px;border-radius:50%;background:#3C3489;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0;font-family:system-ui,sans-serif}
+.section-title-wrap h2{border:none;padding:0;margin:0}
+.section-title-wrap p{font-size:13px;color:#666;margin:0;font-family:system-ui,sans-serif}
+.exercise-block{background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:18px;margin:20px 0}
+.exercise-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#534AB7;font-family:system-ui,sans-serif;margin-bottom:12px}
+.reveal-item{margin-bottom:10px;padding:10px 14px;background:#f7f6f2;border-radius:8px}
+.reveal-q{font-size:14px;color:#1a1a1a;margin-bottom:8px;font-family:system-ui,sans-serif}
+.reveal-btn{padding:5px 12px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:12px;font-family:system-ui,sans-serif;color:#555;transition:all .15s}
+.reveal-btn:hover{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+.reveal-ans{display:none;margin-top:8px;padding:8px 12px;background:#EAF3DE;border-radius:6px;font-size:13px;color:#27500A;font-family:system-ui,sans-serif;font-weight:600}
+.quiz-q{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:12px;font-family:system-ui,sans-serif}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-opt{padding:11px 14px;border-radius:8px;border:1px solid #ddd;background:#fafafa;cursor:pointer;font-size:14px;color:#1a1a1a;text-align:left;font-family:system-ui,sans-serif;transition:all .15s}
+.quiz-opt:hover:not(.disabled){background:#f0effe;border-color:#534AB7}
+.quiz-opt.correct{background:#EAF3DE;border-color:#3B6D11;color:#27500A}
+.quiz-opt.wrong{background:#FCEBEB;border-color:#A32D2D;color:#791F1F}
+.quiz-opt.disabled{pointer-events:none}
+.quiz-feedback{margin-top:10px;font-size:13px;padding:10px 14px;border-radius:8px;display:none;font-family:system-ui,sans-serif}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#EAF3DE;color:#27500A}
+.quiz-feedback.fail{background:#FCEBEB;color:#791F1F}
+.quiz-nav{display:flex;justify-content:flex-end;margin-top:14px}
+.btn{padding:8px 18px;border-radius:8px;border:1px solid #ccc;background:#f7f6f2;cursor:pointer;font-size:13px;font-family:system-ui,sans-serif;color:#333;transition:all .15s}
+.btn:hover{background:#EEEDFE;border-color:#534AB7;color:#3C3489}
+.btn.primary{background:#3C3489;color:#fff;border-color:#3C3489}
+.btn.primary:hover{background:#534AB7}
+.score-box{text-align:center;padding:2rem}
+.score-num{font-size:56px;font-weight:700;color:#534AB7;font-family:system-ui,sans-serif}
+.score-label{font-size:14px;color:#666;font-family:system-ui,sans-serif;margin-top:4px}
+.score-msg{font-size:16px;color:#1a1a1a;margin-top:14px}
+.glos-item{padding:12px 0;border-bottom:1px solid #eee}
+.glos-term{font-size:15px;font-weight:700;color:#3C3489}
+.glos-def{font-size:14px;color:#444;margin-top:3px}
+.ph-bar{height:30px;border-radius:15px;background:linear-gradient(to right,#E24B4A,#EF9F27,#97C459,#1D9E75,#378ADD);position:relative;margin:10px 0 48px}
+.ph-marker{position:absolute;top:-4px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.ph-dot{width:14px;height:14px;border-radius:50%;background:#26215C;border:2px solid white;margin-top:4px}
+.ph-needle{width:2px;height:26px;background:#26215C}
+.ph-tag{font-size:10px;font-weight:700;color:#26215C;background:#EEEDFE;padding:2px 6px;border-radius:4px;margin-top:4px;white-space:nowrap;font-family:system-ui,sans-serif}
+.ph-labels{display:flex;justify-content:space-between;font-size:11px;color:#666;font-family:system-ui,sans-serif;margin-top:6px}
+@media(max-width:540px){.two-col{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <div class="topbar">
-  <h1>📚 Guía de Biología para Enfermería</h1>
-  <p>10 temas con ejercicios y evaluación final interactiva</p>
+  <h1>Biologia para Enfermeria</h1>
+  <p>Guia completa de estudio — Lee, aprende y practica cada tema</p>
 </div>
-
-<div class="container">
-  <div class="topic-nav" id="topicNav"></div>
-  <div id="topicContent"></div>
-</div>
-
+<div class="nav-wrap"><div class="topic-nav" id="topicNav"></div></div>
+<div class="container" id="topicContent"></div>
 <script>
-const topics = [
-  { num: "1", label: "Química de la vida" },
-  { num: "2", label: "Enlaces químicos" },
-  { num: "3", label: "El agua" },
-  { num: "4", label: "pH" },
-  { num: "5", label: "Biomoléculas" },
-  { num: "6", label: "La célula" },
-  { num: "7", label: "Transporte celular" },
-  { num: "8", label: "Tejidos" },
-  { num: "9", label: "Sistemas" },
-  { num: "10", label: "Homeostasis" },
-  { num: "quiz", label: "📝 Evaluación final" },
+const topics=[
+  {n:"1",l:"Quimica de la vida"},
+  {n:"2",l:"Enlaces quimicos"},
+  {n:"3",l:"El agua"},
+  {n:"4",l:"pH"},
+  {n:"5",l:"Biomoleculas"},
+  {n:"6",l:"La celula"},
+  {n:"7",l:"Transporte celular"},
+  {n:"8",l:"Tejidos"},
+  {n:"9",l:"Sistemas"},
+  {n:"10",l:"Homeostasis"},
+  {n:"G",l:"Glosario"},
+  {n:"Q",l:"Evaluacion final"},
 ];
 
-const quizAll = [
-  { q: "¿Cuál es el elemento más abundante en las moléculas orgánicas del cuerpo?", opts: ["Oxígeno", "Carbono", "Nitrógeno", "Hidrógeno"], ans: 1, exp: "El carbono es la base de toda la química orgánica. Su capacidad de formar 4 enlaces lo hace ideal para construir moléculas complejas." },
-  { q: "En un enlace iónico:", opts: ["Los átomos comparten electrones", "Un átomo cede electrones y otro los recibe", "Los electrones no intervienen", "Se forman solo en gases"], ans: 1, exp: "En el enlace iónico un átomo cede sus electrones a otro, formando iones con cargas opuestas que se atraen." },
-  { q: "¿Qué porcentaje aproximado del cuerpo humano es agua?", opts: ["40%", "50%", "60%", "70%"], ans: 2, exp: "El cuerpo humano contiene aproximadamente 60% de agua. Este porcentaje varía según la edad, sexo y composición corporal." },
-  { q: "El pH normal de la sangre es:", opts: ["6.8 – 7.0", "7.0 – 7.2", "7.35 – 7.45", "7.5 – 7.8"], ans: 2, exp: "La sangre tiene un pH muy controlado entre 7.35 y 7.45. Si sale de ese rango aparece acidosis o alcalosis." },
-  { q: "¿Qué biomolécula es la principal fuente de energía rápida?", opts: ["Lípidos", "Proteínas", "Carbohidratos", "Ácidos nucleicos"], ans: 2, exp: "Los carbohidratos (como la glucosa) son la fuente de energía más rápida y preferida por las células, especialmente el cerebro." },
-  { q: "¿Dónde se encuentra la información genética de la célula?", opts: ["Mitocondria", "Membrana celular", "Núcleo", "Citoplasma"], ans: 2, exp: "El núcleo contiene el ADN, que es la información genética de la célula. Es el 'director' de todas las funciones celulares." },
-  { q: "La ósmosis es el movimiento de:", opts: ["Solutos de menor a mayor concentración", "Agua a través de membrana semipermeable", "Iones por transporte activo", "Glucosa hacia el interior celular"], ans: 1, exp: "La ósmosis es el paso del agua a través de una membrana semipermeable desde donde hay menos soluto hacia donde hay más soluto." },
-  { q: "¿Qué tipo de tejido forma la piel?", opts: ["Muscular", "Nervioso", "Conectivo", "Epitelial"], ans: 3, exp: "La piel está formada por tejido epitelial (epidermis) que actúa como barrera protectora del organismo." },
-  { q: "El sistema responsable del intercambio de oxígeno y CO₂ es:", opts: ["Sistema urinario", "Sistema digestivo", "Sistema circulatorio", "Sistema respiratorio"], ans: 3, exp: "El sistema respiratorio lleva O₂ al cuerpo y elimina CO₂. Trabaja junto al sistema circulatorio para distribuir el oxígeno." },
-  { q: "La homeostasis es:", opts: ["La muerte celular programada", "La capacidad del cuerpo de mantener equilibrio interno", "El transporte de nutrientes", "La división celular"], ans: 1, exp: "La homeostasis es el mecanismo por el cual el cuerpo regula variables como temperatura, glucosa y pH para mantenerse en equilibrio." },
+function renderNav(){
+  document.getElementById("topicNav").innerHTML=topics.map((t,i)=>
+    `<button class="topic-btn${i===0?" active":""}" onclick="showTopic(${i})">${t.n==="Q"||t.n==="G"?"":t.n+". "}${t.l}</button>`
+  ).join("");
+}
+
+function showTopic(idx){
+  document.querySelectorAll(".topic-btn").forEach((b,i)=>b.classList.toggle("active",i===idx));
+  const fns=[t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,tG,tQ];
+  document.getElementById("topicContent").innerHTML=fns[idx]();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function sh(n,title,sub){
+  return `<div class="section-header"><div class="section-num">${n}</div><div class="section-title-wrap"><h2>${title}</h2>${sub?`<p>${sub}</p>`:""}</div></div>`;
+}
+
+function rv(q,a){
+  return `<div class="reveal-item"><div class="reveal-q">${q}</div><button class="reveal-btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Ver respuesta</button><div class="reveal-ans">${a}</div></div>`;
+}
+
+function t1(){return sh("1","La quimica de la vida","Todo lo que somos esta hecho de materia organizada")+`
+<p>La biologia empieza desde lo mas pequeno: la materia. El cuerpo humano no es mas que un conjunto de atomos y moleculas organizados de maneras extraordinariamente complejas. Entender esto es el primer paso para comprender como funciona el cuerpo y por que enfermamos.</p>
+<h3>Que es un atomo?</h3>
+<p>Un <strong>atomo</strong> es la unidad mas pequena de la materia que conserva las propiedades de un elemento quimico. Esta formado por tres particulas:</p>
+<ul><li><strong>Protones:</strong> carga positiva, en el nucleo del atomo.</li><li><strong>Neutrones:</strong> sin carga, tambien en el nucleo. Dan masa al atomo.</li><li><strong>Electrones:</strong> carga negativa, orbitan alrededor del nucleo. Son los que participan en los enlaces quimicos y determinan como se une un atomo con otros.</li></ul>
+<p>El numero de protones define que elemento es. Por ejemplo, todo atomo con 6 protones es carbono, sin importar nada mas.</p>
+<h3>Que es una molecula?</h3>
+<p>Cuando dos o mas atomos se unen mediante enlaces quimicos, forman una <strong>molecula</strong>. Las moleculas pueden ser simples (como el oxigeno que respiramos, O2) o enormemente complejas (como el ADN, que contiene millones de atomos encadenados).</p>
+<div class="keyfact">El cuerpo humano esta hecho de materia organizada quimicamente. No hay ningun ingrediente magico en los seres vivos: usamos los mismos atomos que se encuentran en la naturaleza, pero organizados de una forma unica y precisa.</div>
+<h3>Los cuatro elementos esenciales de la vida</h3>
+<p>El 96% de la masa del cuerpo humano esta formada por solo cuatro elementos:</p>
+<table><thead><tr><th>Elemento</th><th>Simbolo</th><th>% en el cuerpo</th><th>Funcion principal</th></tr></thead><tbody>
+<tr><td><strong>Carbono</strong></td><td>C</td><td>~18%</td><td>Esqueleto de todas las moleculas organicas. Puede formar 4 enlaces, permitiendo estructuras enormes y complejas.</td></tr>
+<tr><td><strong>Hidrogeno</strong></td><td>H</td><td>~10%</td><td>Forma el agua y esta presente en casi todas las moleculas del cuerpo.</td></tr>
+<tr><td><strong>Oxigeno</strong></td><td>O</td><td>~65%</td><td>Esencial para la respiracion celular. Tambien forma el agua (H2O).</td></tr>
+<tr><td><strong>Nitrogeno</strong></td><td>N</td><td>~3%</td><td>Componente de las proteinas y de los acidos nucleicos (ADN y ARN).</td></tr>
+</tbody></table>
+<p>Ademas de estos cuatro, el cuerpo necesita calcio (para huesos y dientes), fosforo, potasio, sodio, cloro, magnesio y muchos otros en pequenas cantidades llamados <strong>oligoelementos</strong>.</p>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>Cuando administras suero fisiologico, estas reponiendo sodio (Na) y cloro (Cl): dos elementos que el cuerpo pierde con el sudor, vomitos o diarrea. Conocer los elementos del cuerpo te ayuda a entender por que cada solucion IV tiene una composicion especifica.</p></div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Cuantos tipos de particulas tiene un atomo y cuales son?","Tres: protones (carga positiva, en el nucleo), neutrones (sin carga, en el nucleo) y electrones (carga negativa, en orbitas alrededor del nucleo).")}
+${rv("Que elemento es el mas abundante en el cuerpo humano y por que?","El oxigeno (~65%), principalmente porque forma el agua (H2O) que constituye el 60% del cuerpo.")}
+${rv("Por que el carbono es tan importante para la vida?","Porque puede formar 4 enlaces quimicos simultaneamente, lo que le permite crear moleculas enormes y complejas como proteinas, ADN y carbohidratos. Ninguna vida organica existiria sin carbono.")}
+${rv("Un paciente tiene deficit de calcio en sangre (hipocalcemia). Que estructuras y funciones se veran afectadas?","Los huesos y dientes (reservorios de calcio), la funcion muscular (el calcio activa la contraccion) y la funcion nerviosa (regula los potenciales de accion). La hipocalcemia puede causar calambres, espasmos y arritmias.")}
+</div>`;}
+
+function t2(){return sh("2","Enlaces quimicos","Como se unen los atomos para formar las moleculas del cuerpo")+`
+<p>Los atomos rara vez existen solos. Se unen entre si formando moleculas mediante <strong>enlaces quimicos</strong>. La forma en que los atomos se unen determina las propiedades de la molecula resultante. En biologia, los dos enlaces mas importantes son el covalente y el ionico.</p>
+<h3>Enlace covalente</h3>
+<p>Se forma cuando dos atomos <strong>comparten</strong> uno o mas pares de electrones. Es el enlace mas comun en las moleculas biologicas: proteinas, azucares, grasas, ADN, todos estan formados principalmente por enlaces covalentes.</p>
+<ul><li><strong>Enlace covalente simple:</strong> se comparte 1 par de electrones. Ej: H-H (hidrogeno molecular).</li><li><strong>Enlace covalente doble:</strong> se comparten 2 pares. Ej: O=O (oxigeno que respiramos).</li><li><strong>Enlace covalente polar:</strong> los electrones se comparten pero no de forma equitativa. Ocurre en el agua (H2O), donde el oxigeno atrae mas los electrones. Esto le da al agua sus propiedades unicas.</li></ul>
+<h3>Enlace ionico</h3>
+<p>Se forma cuando un atomo <strong>cede</strong> uno o mas electrones a otro atomo. El atomo que pierde electrones queda con carga positiva (cation) y el que los recibe queda con carga negativa (anion). Estos iones opuestos se atraen formando el enlace.</p>
+<div class="two-col">
+<div class="col-box" style="background:#EEEDFE"><h4 style="color:#3C3489">Enlace covalente</h4><p style="font-size:14px;color:#3C3489;margin:0">Los atomos <strong>comparten</strong> electrones entre si.<br><br>Moleculas resultantes: agua (H2O), glucosa, proteinas, ADN.<br><br>Son los enlaces de la mayoria de las moleculas del cuerpo.</p></div>
+<div class="col-box" style="background:#E1F5EE"><h4 style="color:#085041">Enlace ionico</h4><p style="font-size:14px;color:#085041;margin:0">Un atomo <strong>cede</strong> electrones, otro los <strong>recibe</strong>.<br><br>Ejemplos: sal de mesa (NaCl), calcio en los huesos, potasio en las celulas.<br><br>Muy importante para los electrolitos del cuerpo.</p></div>
+</div>
+<h3>Puentes de hidrogeno</h3>
+<p>Ademas de los dos anteriores, existe un tipo de enlace mas debil pero muy importante: el <strong>puente de hidrogeno</strong>. No es un enlace verdadero sino una atraccion electrica entre moleculas. Es el responsable de que el ADN tenga su famosa forma de doble helice, y de muchas propiedades del agua.</p>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>Los electrolitos (sodio, potasio, cloro, calcio) que mides en los analisis de sangre son iones, formados mediante enlaces ionicos. Cuando un paciente tiene hipopotasemia (potasio bajo), su corazon y musculos no funcionan bien porque los iones son esenciales para los impulsos electricos celulares.</p></div>
+<div class="info-box">Para recordar facil: Covalente = los atomos Comparten (ambas empiezan con C). Ionico = uno le Impone al otro (le quita los electrones).</div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Cual es la diferencia fundamental entre un enlace covalente y uno ionico?","En el covalente los atomos comparten electrones. En el ionico, un atomo cede electrones y el otro los recibe, formando iones de cargas opuestas que se atraen.")}
+${rv("El sodio (Na) cede un electron al cloro (Cl) para formar la sal NaCl. Que tipo de enlace es este?","Es un enlace ionico. El sodio queda con carga positiva (Na+) y el cloro con carga negativa (Cl-). La atraccion entre estas cargas opuestas forma la sal.")}
+${rv("Por que el puente de hidrogeno es importante para el ADN?","El ADN tiene dos cadenas unidas entre si precisamente por puentes de hidrogeno entre sus bases nitrogenadas. Esta union debil pero especifica permite que el ADN se abra para ser leido y copiado — sin estos puentes, la replicacion genetica seria imposible.")}
+${rv("Un paciente tiene calcio bajo en sangre (hipocalcemia). Que tipo de particula es el calcio en sangre?","Es un ion con carga positiva (Ca2+), un cation formado mediante enlaces ionicos. La hipocalcemia puede causar calambres musculares, espasmos y alteraciones cardiacas graves.")}
+</div>`;}
+
+function t3(){return sh("3","El agua en el cuerpo","La molecula mas importante de la vida")+`
+<p>Si tuvieras que elegir una sola molecula para estudiar en biologia, seria el agua. El cuerpo humano es aproximadamente un <strong>60% agua</strong> en adultos — los bebes tienen mas (~75%), los ancianos menos (~50%), y los musculos contienen mas agua que el tejido adiposo. Sin agua, la vida tal como la conocemos seria imposible.</p>
+<h3>Por que el agua es tan especial?</h3>
+<p>El agua (H2O) tiene propiedades unicas gracias a sus enlaces covalentes polares y los puentes de hidrogeno que forma entre moleculas:</p>
+<ul><li><strong>Es un excelente solvente:</strong> disuelve casi cualquier sustancia. Por eso se llama "el solvente universal" y puede transportar nutrientes, hormonas, medicamentos y desechos.</li><li><strong>Tiene alta capacidad calorifica:</strong> absorbe mucho calor antes de calentarse, lo que estabiliza la temperatura corporal.</li><li><strong>Permite reacciones quimicas:</strong> casi todas las reacciones del metabolismo ocurren en solucion acuosa.</li><li><strong>Actua como lubricante:</strong> protege articulaciones (liquido sinovial) y organos (liquido pleural, pericardico).</li></ul>
+<h3>Funciones del agua en el cuerpo</h3>
+<table><thead><tr><th>Funcion</th><th>Como lo hace</th><th>Ejemplo clinico</th></tr></thead><tbody>
+<tr><td><strong>Transporte</strong></td><td>Disuelve y lleva nutrientes, O2, hormonas y desechos</td><td>La sangre es ~90% agua</td></tr>
+<tr><td><strong>Regulacion termica</strong></td><td>Absorbe calor y lo libera por sudoracion</td><td>Fiebre, golpe de calor</td></tr>
+<tr><td><strong>Reacciones metabolicas</strong></td><td>Es el medio donde ocurren la digestion, respiracion celular, etc.</td><td>Sin hidratacion el metabolismo falla</td></tr>
+<tr><td><strong>Lubricacion</strong></td><td>Forma fluidos protectores en articulaciones y cavidades</td><td>Artritis seca las articulaciones</td></tr>
+<tr><td><strong>Digestion (hidrolisis)</strong></td><td>Rompe moleculas usando agua como reactivo</td><td>Digestion de proteinas y carbohidratos</td></tr>
+</tbody></table>
+<h3>Deshidratacion: cuando falta agua</h3>
+<p>La <strong>deshidratacion</strong> ocurre cuando el cuerpo pierde mas agua de la que ingiere. Es una emergencia clinica frecuente, especialmente en bebes, ancianos y pacientes con vomitos o diarrea.</p>
+<ul><li><strong>Leve (perdida del 1-2%):</strong> sed, boca seca, orina oscura.</li><li><strong>Moderada (3-5%):</strong> fatiga, dolor de cabeza, mareos, disminucion de la diuresis.</li><li><strong>Severa (&gt;6%):</strong> confusion, taquicardia, hipotension, puede ser mortal.</li></ul>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>Como enfermero/a, el balance hidrico es una de tus tareas mas importantes: registrar todo el liquido que ingresa (suero, agua, alimentos) y el que sale (orina, sudor, vomitos, drenajes). Un balance negativo sostenido indica deshidratacion. El suero fisiologico (NaCl 0.9%) repone agua e iones sin alterar el equilibrio osmotico celular.</p></div>
+<div class="warning">Cuidado con la hiperhidratacion: dar demasiado liquido IV tambien es peligroso. Puede causar edema pulmonar e insuficiencia cardiaca, especialmente en pacientes con problemas renales o cardiacos.</div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Por que el agua puede transportar tantas sustancias diferentes?","Porque es un excelente solvente (disuelve casi todo). Sus moleculas polares interactuan con otras sustancias polares e iones, manteniendolos disueltos en solucion.")}
+${rv("Un paciente anciano tiene mucosa oral seca, orina muy oscura y dice sentirse muy debil. Que grado de deshidratacion sospechas?","Deshidratacion moderada (3-5%). Boca seca, orina oscura (concentrada por los rinones que intentan ahorrar agua) y fatiga. Requiere hidratacion oral o IV segun tolerancia.")}
+${rv("Por que la fiebre alta puede ser peligrosa en terminos del agua corporal?","La fiebre aumenta la sudoracion (mecanismo de enfriamiento), provocando perdida de agua. Ademas aumenta el metabolismo y el consumo de O2. Si no se repone el liquido, puede llevar a deshidratacion, especialmente grave en bebes y ancianos.")}
+${rv("Que funcion cumple el liquido sinovial en las articulaciones?","Actua como lubricante (funcion del agua). Reduce la friccion entre los cartilagos articulares y permite el movimiento sin dano. En la artritis, esta lubricacion se reduce o la articulacion se inflama.")}
+</div>`;}
+
+function t4(){return sh("4","pH y equilibrio acido-base","Por que la sangre no puede volverse muy acida ni muy alcalina")+`
+<p>El <strong>pH</strong> es una escala que mide la concentracion de iones hidrogeno (H+) en una solucion, indicando si es acida, neutra o alcalina. La escala va de <strong>0 a 14</strong>: menos de 7 es acido, 7 es neutro, mas de 7 es alcalino.</p>
+<h3>Escala de pH</h3>
+<div class="ph-bar"><div class="ph-marker" style="left:73.5%"><div class="ph-dot"></div><div class="ph-needle"></div><div class="ph-tag">Sangre: 7.35-7.45</div></div></div>
+<div class="ph-labels"><span>0 - Acido (HCl)</span><span>4 - Vinagre</span><span>7 - Neutro</span><span>10 - Jabon</span><span>14 - Soda caustica</span></div>
+<h3>pH en el cuerpo humano</h3>
+<p>Distintas partes del cuerpo tienen distintos pH, cada uno adaptado a su funcion:</p>
+<table><thead><tr><th>Fluido / Organo</th><th>pH aproximado</th><th>Por que?</th></tr></thead><tbody>
+<tr><td>Sangre arterial</td><td><strong>7.35 - 7.45</strong></td><td>Rango vital muy estrecho, esencial para enzimas y proteinas</td></tr>
+<tr><td>Jugo gastrico</td><td>1.5 - 3.5</td><td>Necesita ser muy acido para activar las enzimas digestivas</td></tr>
+<tr><td>Orina</td><td>4.5 - 8.0</td><td>Varia segun dieta y estado de salud</td></tr>
+<tr><td>Saliva</td><td>6.5 - 7.5</td><td>Permite la digestion inicial de carbohidratos</td></tr>
+<tr><td>Lagrimas</td><td>7.0 - 7.4</td><td>Similar al plasma para no irritar el ojo</td></tr>
+</tbody></table>
+<h3>Trastornos del equilibrio acido-base</h3>
+<p>El cuerpo regula el pH sanguineo mediante tres sistemas: los <strong>sistemas tampon</strong> (bicarbonato principalmente), los <strong>pulmones</strong> (eliminan CO2) y los <strong>rinones</strong> (excretan o retienen acidos y bases). Cuando alguno falla, el pH se desvía:</p>
+<div class="two-col">
+<div class="col-box" style="background:#FCEBEB"><h4 style="color:#A32D2D">Acidosis (pH menos de 7.35)</h4><p style="font-size:14px;color:#791F1F;margin:0">El pH baja demasiado. El cuerpo se vuelve demasiado acido.<br><br><strong>Causas:</strong> insuficiencia renal (no elimina acidos), diabetes descompensada (cetoacidosis), diarrea severa, hipoventilacion.<br><br><strong>Sintomas:</strong> confusion, respiracion rapida y profunda (el cuerpo intenta eliminar CO2), arritmias.</p></div>
+<div class="col-box" style="background:#E6F1FB"><h4 style="color:#185FA5">Alcalosis (pH mayor de 7.45)</h4><p style="font-size:14px;color:#0C447C;margin:0">El pH sube demasiado. El cuerpo se vuelve demasiado alcalino.<br><br><strong>Causas:</strong> hiperventilacion (elimina demasiado CO2), vomitos prolongados, abuso de diureticos.<br><br><strong>Sintomas:</strong> calambres, hormigueo, espasmos musculares, convulsiones.</p></div>
+</div>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>En la guardia vas a ver resultados de gasometria arterial (analisis del pH y gases en sangre). Un pH de 7.20 en un paciente diabetico indica cetoacidosis diabetica: una emergencia. Un pH de 7.55 en un paciente que hiperventila por ansiedad indica alcalosis respiratoria. Saber interpretar el pH es una herramienta clinica esencial en enfermeria.</p></div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Cual es el rango normal de pH en la sangre arterial?","7.35 a 7.45. Es un rango muy estrecho: una variacion de apenas 0.1 puede tener consecuencias graves porque altera la forma y funcion de las proteinas enzimaticas.")}
+${rv("Un paciente con insuficiencia renal cronica tiene pH sanguineo de 7.28. Que trastorno tiene y por que?","Tiene acidosis metabolica (pH menor de 7.35). Los rinones danados no pueden eliminar los acidos normales del metabolismo, que se acumulan en la sangre bajando el pH.")}
+${rv("Por que el estomago necesita un pH tan acido (1.5-3.5)?","Para activar la pepsina (enzima que digiere proteinas) y para destruir microorganismos que ingresan con la comida. Sin ese ambiente acido, la digestion de proteinas no funciona y los patogenos pueden sobrevivir.")}
+${rv("Una paciente hiperventila por una crisis de panico. Que le pasara a su pH?","Subira (alcalosis respiratoria). Al respirar muy rapido elimina exceso de CO2. Menos CO2 en sangre significa menos acido carbonico, y el pH sube. El tratamiento es hacer que respire en una bolsa para retener CO2 y normalizar el pH.")}
+</div>`;}
+
+function t5(){return sh("5","Biomoleculas","Las cuatro moleculas que construyen la vida")+`
+<p>Las <strong>biomoleculas</strong> son las moleculas organicas (basadas en carbono) que forman y hacen funcionar a todos los seres vivos. Hay cuatro grandes grupos, cada uno con funciones especificas e insustituibles.</p>
+<h3>1. Carbohidratos (Glucidos)</h3>
+<p>Estan formados por carbono, hidrogeno y oxigeno. Son la <strong>principal fuente de energia</strong> del cuerpo, especialmente para el cerebro y los musculos durante el ejercicio.</p>
+<ul><li><strong>Monosacáridos:</strong> azucares simples. La <em>glucosa</em> es el combustible celular por excelencia. El cerebro casi solo usa glucosa.</li><li><strong>Disacaridos:</strong> dos monosacáridos unidos. Ej: sacarosa (azucar de mesa), lactosa (en la leche).</li><li><strong>Polisacaridos:</strong> muchos monosacáridos unidos en cadenas largas. El <em>glucogeno</em> es la reserva de glucosa en higado y musculos. El <em>almidon</em> es la reserva en los vegetales.</li></ul>
+<h3>2. Lipidos (Grasas)</h3>
+<p>Moleculas hidrofobicas (no se disuelven en agua), formadas principalmente por carbono e hidrogeno. Sus funciones son multiples:</p>
+<ul><li><strong>Reserva energetica:</strong> almacenan energia a largo plazo en el tejido adiposo. 1 gramo de grasa da 9 kcal, mas del doble que los carbohidratos (4 kcal/g).</li><li><strong>Membranas celulares:</strong> los fosfolipidos forman la doble capa de todas las membranas celulares.</li><li><strong>Hormonas:</strong> las hormonas esteroideas (cortisol, estrogenos, testosterona) son lipidos derivados del colesterol.</li><li><strong>Aislamiento termico:</strong> la grasa subcutanea protege del frio y amortigua golpes.</li><li><strong>Vitaminas liposolubles:</strong> las vitaminas A, D, E y K se disuelven en grasas y necesitan lipidos para absorberse.</li></ul>
+<h3>3. Proteinas</h3>
+<p>Son las moleculas mas versatiles del cuerpo. Estan formadas por cadenas de <strong>aminoacidos</strong> (hay 20 tipos). La secuencia de aminoacidos determina la forma tridimensional y la funcion de cada proteina.</p>
+<table><thead><tr><th>Tipo</th><th>Funcion</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Enzimas</td><td>Catalizan reacciones quimicas</td><td>Amilasa salival, pepsina gastrica</td></tr>
+<tr><td>Estructurales</td><td>Dan forma y soporte</td><td>Colageno (tendones, piel), queratina (unias, pelo)</td></tr>
+<tr><td>Transporte</td><td>Llevan sustancias en la sangre</td><td>Hemoglobina (O2), albumina (farmacos)</td></tr>
+<tr><td>Defensa</td><td>Protegen de infecciones</td><td>Anticuerpos (inmunoglobulinas)</td></tr>
+<tr><td>Hormonas</td><td>Regulan funciones corporales</td><td>Insulina, hormona del crecimiento</td></tr>
+<tr><td>Contractiles</td><td>Permiten el movimiento muscular</td><td>Actina y miosina en el musculo</td></tr>
+</tbody></table>
+<h3>4. Acidos nucleicos</h3>
+<p>Son las moleculas que almacenan y transmiten la informacion genetica. Estan formados por nucleotidos.</p>
+<ul><li><strong>ADN (Acido Desoxirribonucleico):</strong> almacena la informacion genetica en el nucleo celular. Tiene forma de doble helice. Es como el manual de instrucciones de la celula: contiene los genes que determinan desde el color de ojos hasta como se fabrican las proteinas.</li><li><strong>ARN (Acido Ribonucleico):</strong> copia el mensaje del ADN y lo lleva a los ribosomas para fabricar proteinas. Actua como mensajero entre el nucleo y la maquinaria de produccion celular.</li></ul>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>La insulina es una proteina hormonal. Por eso los diabeticos tipo 1 deben inyectarsela y no pueden tomarla en pastillas: las enzimas digestivas (que tambien son proteinas) la destruirian en el estomago antes de que llegue al torrente sanguineo. Entender que la insulina es una proteina explica directamente por que va por via subcutanea.</p></div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Que biomoleculas forman la membrana de todas las celulas?","Los fosfolipidos, un tipo de lipido. Se organizan en una doble capa con las cabezas hidrofilicas (que aman el agua) hacia afuera y las colas hidrofobicas hacia adentro, formando una barrera selectiva.")}
+${rv("Un deportista come pasta (carbohidratos) antes de una competencia. Que molecula usara principalmente durante el ejercicio?","Glucosa (monosacárido). El almidon de la pasta se digiere a glucosa, que entra en las celulas musculares y se usa para producir energia (ATP) en la mitocondria.")}
+${rv("Por que la hemoglobina es tan importante y que tipo de biomolecula es?","Es una proteina de transporte que lleva el oxigeno desde los pulmones hacia todos los tejidos del cuerpo. Sin hemoglobina funcional (como en la anemia), los tejidos no reciben suficiente O2 y el paciente tiene fatiga, palidez y disnea.")}
+${rv("Un paciente desnutrido tiene heridas que no cicatrizan bien. Que relacion tiene esto con las proteinas?","El colageno (proteina estructural) es fundamental para la cicatrizacion. Sin suficientes proteinas en la dieta, el cuerpo no puede sintetizar colageno, retrasando la curacion de heridas. Por eso la nutricion es una intervencion de enfermeria crucial en el manejo de heridas.")}
+</div>`;}
+
+function t6(){return sh("6","La celula","La unidad basica de la vida")+`
+<p>La <strong>teoria celular</strong> establece que todo ser vivo esta compuesto por celulas, que la celula es la unidad estructural y funcional de la vida, y que todas las celulas provienen de celulas preexistentes. El cuerpo humano tiene aproximadamente <strong>37 billones de celulas</strong>, de mas de 200 tipos distintos, cada uno especializado en una funcion.</p>
+<h3>Estructura de la celula animal</h3>
+<p>A diferencia de las celulas vegetales, las celulas animales no tienen pared celular ni cloroplastos. Sus componentes principales son:</p>
+<table><thead><tr><th>Organela</th><th>Funcion</th><th>Analogia</th></tr></thead><tbody>
+<tr><td><strong>Membrana celular</strong></td><td>Barrera selectiva que controla que entra y sale. Formada por fosfolipidos y proteinas.</td><td>Las paredes y puertas del edificio</td></tr>
+<tr><td><strong>Nucleo</strong></td><td>Contiene el ADN. Dirige todas las actividades celulares.</td><td>La oficina central / direccion</td></tr>
+<tr><td><strong>Citoplasma</strong></td><td>Fluido gelatinoso que llena la celula. Sostiene las organelas y lugar de muchas reacciones.</td><td>El interior del edificio</td></tr>
+<tr><td><strong>Mitocondria</strong></td><td>Produce ATP (energia) mediante la respiracion celular. Central energetica de la celula.</td><td>La planta de energia electrica</td></tr>
+<tr><td><strong>Ribosomas</strong></td><td>Sintetizan proteinas usando la informacion del ARN mensajero.</td><td>Las fabricas de produccion</td></tr>
+<tr><td><strong>Reticulo endoplasmatico</strong></td><td>Rugoso: sintetiza proteinas. Liso: sintetiza lipidos y desintoxica sustancias.</td><td>Sistema de transporte interno</td></tr>
+<tr><td><strong>Aparato de Golgi</strong></td><td>Modifica, empaqueta y distribuye proteinas y lipidos hacia su destino.</td><td>El servicio postal / empaquetado</td></tr>
+<tr><td><strong>Lisosomas</strong></td><td>Contienen enzimas digestivas. Degradan desechos y patogenos.</td><td>Sistema de gestion de residuos</td></tr>
+</tbody></table>
+<h3>El ciclo celular y la division</h3>
+<p>Las celulas se reproducen mediante <strong>mitosis</strong>: una celula madre da origen a dos celulas hijas identicas. Este proceso es fundamental para el crecimiento, la reparacion de tejidos y la cicatrizacion de heridas. Un adulto reemplaza millones de celulas por segundo.</p>
+<p>Cuando la division celular se desregula y las celulas se dividen sin control, se forma un <strong>tumor</strong>. Si ademas invade otros tejidos, se llama <strong>cancer</strong>.</p>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>Los farmacos quimioterapicos atacan preferentemente a las celulas que se dividen rapidamente (celulas cancerosas), pero tambien afectan otras celulas de division rapida como las del cabello, el intestino y la medula osea. Por eso los pacientes con quimio pierden el pelo, tienen nauseas y son mas susceptibles a infecciones: es un efecto secundario directo del mecanismo de accion del farmaco.</p></div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Que organela produce la energia (ATP) que necesita la celula?","La mitocondria. Realiza la respiracion celular aerobica: usa glucosa y O2 para producir ATP. Las celulas con mayor demanda energetica (cardiomiocitos, celulas musculares) tienen mas mitocondrias.")}
+${rv("Un paciente tiene una infeccion bacteriana. Que organela de sus celulas inmunes ayudara a destruir las bacterias fagocitadas?","Los lisosomas. Contienen enzimas digestivas que degradan bacterias y otros patogenos que los globulos blancos (macrofagos, neutrofilos) ingieren por fagocitosis.")}
+${rv("Por que es importante la membrana celular para la administracion de medicamentos?","Porque todos los farmacos deben cruzar membranas celulares para llegar a su sitio de accion. La estructura de la membrana (fosfolipidos) determina que moleculas pueden atravesarla libremente y cuales necesitan transportadores especificos.")}
+${rv("Que diferencia hay entre mitosis normal y cancer?","En la mitosis normal, la celula se divide de forma controlada para crecer o reparar tejidos, generando celulas identicas. En el cancer, ese control genetico falla y las celulas se dividen sin limite, formando tumores que pueden invadir otros tejidos (metastasis).")}
+</div>`;}
+
+function t7(){return sh("7","Transporte celular","Como entran y salen las sustancias de las celulas")+`
+<p>Las celulas necesitan incorporar nutrientes y expulsar desechos constantemente. Para ello usan distintos mecanismos de transporte a traves de la membrana celular. Entender estos mecanismos es esencial en enfermeria para comprender el efecto de los sueros, los medicamentos y las alteraciones electroliticas.</p>
+<h3>Transporte pasivo (sin gasto de energia)</h3>
+<p>Las sustancias se mueven a favor de su <strong>gradiente de concentracion</strong> (de donde hay mas hacia donde hay menos). No requiere energia (ATP).</p>
+<h4>Difusion simple</h4>
+<p>Las moleculas pequenas y no polares (como el O2 y el CO2) atraviesan directamente la membrana lipidica moviendose de mayor a menor concentracion. Es como cuando tiras una gota de tinta en agua: se expande sola hasta equilibrarse.</p>
+<h4>Difusion facilitada</h4>
+<p>Moleculas mas grandes o polares (como la glucosa) necesitan proteinas canales o transportadoras para cruzar la membrana, pero igual van a favor del gradiente. Sin gasto de energia, pero con ayuda de proteinas especificas.</p>
+<h4>Osmosis</h4>
+<p>Es el movimiento especifico del <strong>agua</strong> a traves de una membrana semipermeable, desde donde hay menos soluto (mas diluido) hacia donde hay mas soluto (mas concentrado). El objetivo es equilibrar las concentraciones a ambos lados de la membrana.</p>
+<p>Esto explica directamente los tipos de soluciones IV y su efecto en las celulas:</p>
+<table><thead><tr><th>Tipo</th><th>Comparada con la sangre</th><th>Efecto en las celulas</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td><strong>Isotonica</strong></td><td>Misma concentracion</td><td>Las celulas no cambian de tamano</td><td>Suero fisiologico (NaCl 0.9%)</td></tr>
+<tr><td><strong>Hipotonica</strong></td><td>Menos concentrada</td><td>El agua entra a las celulas, que se hinchan (pueden lisarse)</td><td>Dextrosa 5% en agua</td></tr>
+<tr><td><strong>Hipertonica</strong></td><td>Mas concentrada</td><td>El agua sale de las celulas, que se encogen</td><td>NaCl 3%, soluciones concentradas</td></tr>
+</tbody></table>
+<h3>Transporte activo (con gasto de energia)</h3>
+<p>Las sustancias se mueven <strong>en contra</strong> de su gradiente de concentracion. Requiere energia (ATP) y proteinas transportadoras especiales. El ejemplo mas importante es la <strong>bomba sodio-potasio (Na+/K+-ATPasa)</strong>: saca 3 iones de sodio fuera de la celula y mete 2 iones de potasio adentro por cada molecula de ATP. Esta bomba mantiene el gradiente electrico que permite que los nervios y musculos funcionen.</p>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>La digoxina (medicamento cardiaco) actua inhibiendo la bomba Na+/K+. Al alterarla, aumenta el calcio intracelular y hace que el corazon se contraiga con mas fuerza. Por eso la digoxina requiere un monitoreo estricto de los niveles de potasio: si el potasio baja mucho, la toxicidad de la digoxina aumenta y puede causar arritmias graves. Este es un ejemplo directo de como un farmaco actua a nivel del transporte celular.</p></div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Cual es la diferencia fundamental entre difusion y transporte activo?","La difusion va a favor del gradiente (de mayor a menor concentracion) y no gasta energia. El transporte activo va en contra del gradiente (de menor a mayor concentracion) y requiere ATP y proteinas transportadoras.")}
+${rv("Un paciente recibe accidentalmente una solucion hipotonica en grandes cantidades. Que le pasara a sus celulas?","El agua entrara a las celulas por osmosis (de donde hay menos soluto hacia donde hay mas: el interior celular). Las celulas se hinchan y pueden lisarse. Esto es especialmente peligroso en las celulas cerebrales, causando edema cerebral con convulsiones y herniacion.")}
+${rv("Por que el suero fisiologico (NaCl 0.9%) se llama isotonico?","Porque tiene la misma concentracion de solutos que el plasma sanguineo (~308 mOsm/L). No hay movimiento neto de agua hacia ni desde las celulas por osmosis. Es la solucion mas neutral para el organismo.")}
+${rv("Como llega el O2 de los alvolos pulmonares a la sangre?","Por difusion simple. En los alvolos la concentracion de O2 es alta (acabamos de inhalar). En la sangre venosa que llega al pulmon, el O2 es bajo. El O2 se mueve solo, a favor de su gradiente, desde los alvolos hacia la sangre. No gasta energia.")}
+</div>`;}
+
+function t8(){return sh("8","Tejidos del cuerpo","De las celulas a los organos")+`
+<p>Las celulas no trabajan aisladas. Se organizan en grupos de celulas similares con una funcion comun, formando los <strong>tejidos</strong>. Los tejidos se combinan para formar <strong>organos</strong>, y los organos se articulan en <strong>sistemas</strong>. Esta jerarquia es fundamental en histologia (el estudio de los tejidos).</p>
+<p>En el cuerpo humano existen <strong>cuatro tipos basicos de tejido</strong>:</p>
+<h3>1. Tejido Epitelial</h3>
+<p>Forma laminas de celulas muy juntas que recubren superficies y cavidades del cuerpo. Sus caracteristicas: escasa sustancia extracelular, alta capacidad de regeneracion, y no tiene vasos sanguineos propios (se nutre por difusion). Funciones:</p>
+<ul><li><strong>Proteccion:</strong> barrera contra el ambiente externo (piel).</li><li><strong>Absorcion:</strong> nutrientes en el intestino delgado.</li><li><strong>Secrecion:</strong> glandulas como el pancreas, glandulas sudoriparas, mucosas.</li><li><strong>Filtracion:</strong> rinones.</li></ul>
+<p>Ejemplos clinicos: la piel (epidermis), el revestimiento del intestino, los alvolos pulmonares, los tubulos renales, el endotelio de los vasos sanguineos.</p>
+<h3>2. Tejido Muscular</h3>
+<p>Especializado en la <strong>contraccion</strong>. Sus celulas contienen proteinas contractiles (actina y miosina). Hay tres tipos:</p>
+<ul><li><strong>Musculo esqueletico:</strong> unido a los huesos, voluntario. Permite el movimiento corporal. Sus celulas son largas y multinucleadas.</li><li><strong>Musculo cardiaco:</strong> solo en el corazon, involuntario. Sus celulas estan interconectadas por discos intercalados que propagan rapidamente el estimulo electrico.</li><li><strong>Musculo liso:</strong> en paredes de organos internos (intestino, vasos, utero), involuntario. Controlado por el sistema nervioso autonomo y las hormonas.</li></ul>
+<h3>3. Tejido Nervioso</h3>
+<p>Especializado en <strong>recibir estimulos y transmitir senales electricas</strong>. Compuesto por:</p>
+<ul><li><strong>Neuronas:</strong> las celulas funcionales. Tienen un cuerpo celular, dendritas (reciben senales) y un axon (envia senales). Son las celulas con menor capacidad de regeneracion del cuerpo.</li><li><strong>Celulas gliales (neuroglia):</strong> celulas de soporte que nutren, protegen y aislan las neuronas. La mielina (producida por oligodendrocitos y celulas de Schwann) envuelve los axones y acelera la conduccion del impulso nervioso.</li></ul>
+<h3>4. Tejido Conectivo</h3>
+<p>El mas abundante y variado del cuerpo. Su funcion es <strong>conectar, sostener, rellenar y proteger</strong> otros tejidos. A diferencia del epitelial, tiene mucha matriz extracelular (fibras de colageno y elastina en una sustancia fundamental).</p>
+<table><thead><tr><th>Subtipo</th><th>Ejemplo</th><th>Funcion principal</th></tr></thead><tbody>
+<tr><td>Conectivo laxo</td><td>Dermis profunda, alrededor de organos</td><td>Relleno y soporte flexible</td></tr>
+<tr><td>Conectivo denso</td><td>Tendones, ligamentos</td><td>Resistencia a la tension mecanica</td></tr>
+<tr><td>Cartilago</td><td>Nariz, orejas, articulaciones</td><td>Soporte flexible y acolchado</td></tr>
+<tr><td>Hueso</td><td>Esqueleto</td><td>Soporte rigido, proteccion, reserva de calcio</td></tr>
+<tr><td>Sangre</td><td>Sistema circulatorio</td><td>Transporte de O2, nutrientes, defensas</td></tr>
+<tr><td>Tejido adiposo</td><td>Grasa subcutanea</td><td>Reserva energetica, aislamiento termico</td></tr>
+</tbody></table>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>Las ulceras por presion (escaras) son una lesion tisular muy frecuente en enfermeria. Cuando un paciente esta inmovil, la presion constante interrumpe la irrigacion sanguinea de la piel (tejido epitelial) y tejidos profundos (conectivo, muscular). Sin O2 ni nutrientes, las celulas mueren. Cambiar la posicion del paciente cada 2 horas es una medida de enfermeria directamente fundamentada en la fisiologia de los tejidos.</p></div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Cuales son los cuatro tipos basicos de tejido y la funcion principal de cada uno?","Epitelial (recubre, absorbe, secreta, filtra), muscular (contraccion y movimiento), nervioso (recibe y transmite senales electricas), conectivo (conecta, sostiene, rellena y protege).")}
+${rv("Un paciente tiene un infarto de miocardio (ataque al corazon). Que tipo de tejido se dania y por que es tan grave?","Se dania el tejido muscular cardiaco. Es grave porque el musculo cardiaco adulto tiene muy poca capacidad de regeneracion: las celulas muertas son reemplazadas por tejido cicatricial (conectivo) que no se contrae, reduciendo permanentemente la funcion del corazon.")}
+${rv("En la esclerosis multiple se produce desmielinizacion. Que es la mielina y que consecuencias tiene su destruccion?","La mielina es producida por celulas gliales del tejido nervioso. Actua como aislante del axon y acelera la conduccion del impulso nervioso. Cuando se destruye, los impulsos se conducen mas lento o no llegan, causando los sintomas neurologicos: debilidad, temblor, problemas de vision, etc.")}
+${rv("Por que la sangre es tejido conectivo si es liquida?","Porque la caracteristica definitoria del tejido conectivo es tener celulas separadas por abundante matriz extracelular. En la sangre, las celulas (globulos rojos, blancos, plaquetas) estan suspendidas en el plasma, que es su matriz liquida extracelular.")}
+</div>`;}
+
+function t9(){return sh("9","Sistemas del cuerpo humano","La organizacion funcional del organismo")+`
+<p>Los organos no trabajan solos: se agrupan en <strong>sistemas</strong> que realizan funciones coordinadas. El cuerpo humano tiene aproximadamente 11 sistemas principales, todos interconectados. Una alteracion en uno afecta a los demas: por eso en enfermeria evaluamos al paciente de forma integral, no solo el sistema enfermo.</p>
+<h3>Sistema circulatorio</h3>
+<p>Compuesto por el corazon, los vasos sanguineos (arterias, venas, capilares) y la sangre. Su funcion es <strong>transportar</strong> oxigeno, nutrientes, hormonas y desechos por todo el cuerpo, participar en la defensa inmune y regular la temperatura. El corazon late ~100.000 veces por dia y bombea ~7.000 litros de sangre. El gasto cardiaco en reposo es de ~5 L/min; en ejercicio intenso puede llegar a 25 L/min.</p>
+<h3>Sistema respiratorio</h3>
+<p>Formado por las vias aereas (nariz, faringe, laringe, traquea, bronquios) y los pulmones. Su funcion principal es el <strong>intercambio gaseoso</strong>: incorporar O2 al cuerpo y eliminar CO2 (producto de desecho del metabolismo celular). El proceso ocurre en los <strong>alvolos</strong> pulmonares mediante difusion: el O2 del aire entra a la sangre y el CO2 de la sangre sale al aire.</p>
+<h3>Sistema digestivo</h3>
+<p>Incluye la boca, esofago, estomago, intestino delgado, intestino grueso, higado, pancreas y vesicula biliar. Cumple tres funciones principales: <strong>digestion</strong> (romper alimentos en moleculas absorbibles), <strong>absorcion</strong> (pasar esas moleculas a la sangre) y <strong>excrecion</strong> (eliminar lo que no se absorbe). El intestino delgado, con sus vellosidades intestinales, tiene una superficie de absorcion de ~250 m2.</p>
+<h3>Sistema nervioso</h3>
+<p>El mas complejo. Dos divisiones principales:</p>
+<ul><li><strong>Sistema nervioso central (SNC):</strong> cerebro y medula espinal. Procesa informacion y coordina respuestas.</li><li><strong>Sistema nervioso periferico (SNP):</strong> nervios que conectan el SNC con el resto del cuerpo. Incluye el sistema autonomo que regula funciones involuntarias: frecuencia cardiaca, digestion, presion arterial.</li></ul>
+<h3>Sistema urinario</h3>
+<p>Formado por los rinones, ureteres, vejiga y uretra. Sus funciones: <strong>filtrar la sangre</strong> (los rinones filtran ~180 litros de sangre por dia, produciendo ~1.5 L de orina), <strong>eliminar desechos</strong> metabolicos (urea, creatinina), regular el <strong>balance hidrico y electrolitico</strong>, y controlar el <strong>pH sanguineo</strong>.</p>
+<h3>Sistema endocrino</h3>
+<p>Conjunto de glandulas que secretan <strong>hormonas</strong> directamente a la sangre para regular funciones a distancia. Las glandulas principales son la hipofisis (la "maestra"), tiroides, suprarrenales, pancreas (insulina y glucagon) y gonadas.</p>
+<table><thead><tr><th>Sistema</th><th>Organos principales</th><th>Funcion clave</th></tr></thead><tbody>
+<tr><td>Circulatorio</td><td>Corazon, vasos, sangre</td><td>Transporte de O2, nutrientes y desechos</td></tr>
+<tr><td>Respiratorio</td><td>Pulmones, vias aereas</td><td>Intercambio O2 / CO2</td></tr>
+<tr><td>Digestivo</td><td>Estomago, intestinos, higado</td><td>Digestion y absorcion de nutrientes</td></tr>
+<tr><td>Nervioso</td><td>Cerebro, medula, nervios</td><td>Control y coordinacion del cuerpo</td></tr>
+<tr><td>Urinario</td><td>Rinones, vejiga</td><td>Filtracion sanguinea y eliminacion de desechos</td></tr>
+<tr><td>Endocrino</td><td>Glandulas hormonales</td><td>Regulacion mediante hormonas</td></tr>
+<tr><td>Inmune / Linfatico</td><td>Ganglios, bazo, timo</td><td>Defensa contra infecciones</td></tr>
+<tr><td>Musculoesqueletico</td><td>Huesos, musculos, articulaciones</td><td>Soporte, proteccion y movimiento</td></tr>
+<tr><td>Tegumentario</td><td>Piel, unas, pelo</td><td>Proteccion, regulacion termica</td></tr>
+<tr><td>Reproductivo</td><td>Gonadas, organos reproductores</td><td>Reproduccion y hormonas sexuales</td></tr>
+</tbody></table>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>En un paciente con insuficiencia cardiaca, el corazon no bombea bien (sistema circulatorio falla). Eso causa acumulacion de liquido en los pulmones (sistema respiratorio: disnea), mala perfusion renal (sistema urinario: oliguria) y edemas en extremidades. Esto ilustra como el fallo de un sistema repercute en todos los demas. En enfermeria evaluamos siempre al paciente de forma integral.</p></div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Que sistema regula las funciones involuntarias como la frecuencia cardiaca y la digestion?","El sistema nervioso autonomo (parte del SNP). Tiene dos divisiones: simpatico (respuesta de lucha o huida: acelera el corazon, dilata pupilas) y parasimpatico (respuesta de descanso y digestion: enlentece el corazon, estimula la digestion).")}
+${rv("Un paciente con diabetes tipo 2 descompensada tiene danio renal. Explica la conexion entre ambos sistemas.","La hiperglucemia cronica (sistema endocrino/metabolico falla en regular glucosa) dania los pequenos vasos sanguineos (sistema circulatorio) de los glomeru los renales (sistema urinario). Este dano vascular altera la filtracion renal, causando nefropatia diabetica.")}
+${rv("Por que los rinones son importantes para el equilibrio acido-base?","Los rinones pueden retener bicarbonato (base) o excretarlo, y pueden eliminar iones H+ (acido) en la orina. Asi regulan activamente el pH sanguineo. En la insuficiencia renal, esta regulacion falla y puede aparecer acidosis metabolica.")}
+${rv("Que hormonas regulan la glucosa en sangre y como funcionan en conjunto?","La insulina (pancreas) baja la glucosa facilitando su entrada a las celulas. El glucagon (pancreas) la sube estimulando la liberacion de glucosa almacenada en el higado. Son antagonistas que trabajan en equilibrio para mantener la glucemia dentro del rango normal.")}
+</div>`;}
+
+function t10(){return sh("10","Homeostasis","El equilibrio que mantiene vivo al cuerpo")+`
+<p>La <strong>homeostasis</strong> es la capacidad del organismo de mantener un ambiente interno estable y constante, a pesar de los cambios en el ambiente externo. Es el concepto unificador de toda la fisiologia: cada sistema del cuerpo, en ultima instancia, contribuye a mantener la homeostasis.</p>
+<p>El fisiologo Claude Bernard (siglo XIX) fue el primero en describir este concepto con su famosa frase: <em>"La constancia del medio interno es la condicion de la vida libre."</em></p>
+<h3>El mecanismo: retroalimentacion negativa</h3>
+<p>La mayoria de los mecanismos homeosta ticos funcionan mediante <strong>retroalimentacion negativa (feedback negativo)</strong>: cuando una variable se desvía de su valor normal, el cuerpo activa una respuesta que la devuelve al rango normal. Es como el termostato de un calefactor: si baja la temperatura, se activa el calefactor; cuando vuelve al valor deseado, se apaga.</p>
+<p>El circuito tiene tres componentes:</p>
+<ol><li><strong>Receptor (sensor):</strong> detecta el cambio en la variable.</li><li><strong>Centro de control:</strong> recibe la informacion y genera una respuesta (generalmente el hipotalamo o la medula).</li><li><strong>Efector:</strong> el organo o tejido que ejecuta la respuesta correctora.</li></ol>
+<h3>Ejemplos de homeostasis en el cuerpo</h3>
+<table><thead><tr><th>Variable</th><th>Valor normal</th><th>Si sube</th><th>Si baja</th><th>Efectores</th></tr></thead><tbody>
+<tr><td>Temperatura</td><td>36.5 - 37.5 C</td><td>Sudoracion, vasodilatacion</td><td>Temblores, vasoconstriccion</td><td>Piel, musculos</td></tr>
+<tr><td>Glucosa en sangre</td><td>70 - 100 mg/dL</td><td>Insulina (baja glucosa)</td><td>Glucagon (sube glucosa)</td><td>Pancreas, higado</td></tr>
+<tr><td>Presion arterial</td><td>120/80 mmHg</td><td>Vasodilatacion, bradicardia</td><td>Vasoconstriccion, taquicardia</td><td>Corazon, vasos</td></tr>
+<tr><td>pH sanguineo</td><td>7.35 - 7.45</td><td>Hiperventilacion, excreta HCO3-</td><td>Hipoventilacion, retiene HCO3-</td><td>Pulmones, rinones</td></tr>
+<tr><td>Calcio serico</td><td>8.5 - 10.5 mg/dL</td><td>Calcitonina (lo baja)</td><td>PTH (lo sube, moviliza del hueso)</td><td>Tiroides, paratiroides</td></tr>
+</tbody></table>
+<h3>Enfermedad: la homeostasis que falla</h3>
+<p>Desde la perspectiva biologica, la <strong>enfermedad</strong> es una alteracion de la homeostasis. El organismo intenta compensar (con mecanismos adaptativos) hasta que ya no puede, y aparecen los sintomas. La medicina y la enfermeria, en esencia, <strong>ayudan al cuerpo a restaurar su homeostasis</strong>:</p>
+<ul><li>Bajar una fiebre: restaurar la temperatura normal.</li><li>Dar insulina: restaurar la glucemia.</li><li>Administrar O2: restaurar la saturacion.</li><li>Dar suero: restaurar el volumen y los electrolitos.</li><li>Dar bicarbonato IV: restaurar el pH.</li></ul>
+<div class="clinical"><div class="cl">Aplicacion clinica</div><p>El shock es el ejemplo mas dramatico de fallo homeosta tico: el cuerpo no puede mantener la perfusion de los organos vitales. En respuesta, activa todos los mecanismos compensadores posibles (taquicardia, vasoconstriccion, retencion de agua): los signos que vos observas y mides. Cuando esos mecanismos compensadores tambien fallan, se entra en shock descompensado. Cada intervencion de enfermeria en el paciente en shock tiene como objetivo restaurar la homeostasis cardiovascular.</p></div>
+<div class="keyfact">Entender la homeostasis te permite anticipar como el cuerpo respondera a la enfermedad, al trauma y a los tratamientos. Es el marco conceptual que une todos los sistemas que estudiaste en esta guia.</div>
+<div class="exercise-block"><div class="exercise-label">Practica lo que leiste</div>
+${rv("Cuales son los tres componentes del mecanismo de retroalimentacion negativa?","Receptor o sensor (detecta el cambio en la variable), centro de control (procesa la informacion y genera respuesta) y efector (ejecuta la correccion para devolver la variable al rango normal).")}
+${rv("Un paciente tiene glucemia de 300 mg/dL. Que hormona libera el cuerpo y que efecto produce?","El pancreas libera insulina. La insulina facilita la entrada de glucosa a las celulas (musculo, higado, tejido adiposo), bajando la glucemia hacia el rango normal (70-100 mg/dL).")}
+${rv("Por que un paciente en shock tiene taquicardia y piel palida y fria?","Son respuestas homeosta ticas compensadoras. La taquicardia intenta mantener el gasto cardiaco pese a la caida de presion. La vasoconstriccion periferica (que causa piel palida y fria) concentra el flujo sanguineo en los organos vitales (cerebro, corazon, rinones).")}
+${rv("Por que los diureticos pueden provocar hipopotasemia y que riesgo genera?","Los diureticos aumentan la eliminacion de orina, y con ella se pierde potasio. La hipopotasemia altera el potencial de membrana de las celulas musculares y nerviosas, especialmente del corazon, pudiendo causar arritmias graves: un fallo en la homeostasis electrolitica que pone en riesgo la vida.")}
+</div>`;}
+
+function tG(){
+  const terms=[
+    ["Acido nucleico","Biomolecula que almacena y transmite informacion genetica. El ADN y el ARN son los dos tipos principales."],
+    ["Acidosis","Trastorno del equilibrio acido-base en el que el pH sanguineo cae por debajo de 7.35."],
+    ["ADN","Acido Desoxirribonucleico. Molecula que almacena la informacion genetica en el nucleo celular, en forma de doble helice."],
+    ["Alcalosis","Trastorno del equilibrio acido-base en el que el pH sanguineo sube por encima de 7.45."],
+    ["Aminoacido","Unidad basica de las proteinas. Hay 20 tipos y su secuencia determina la funcion de cada proteina."],
+    ["ARN","Acido Ribonucleico. Copia el mensaje del ADN y lo lleva a los ribosomas para sintetizar proteinas."],
+    ["ATP","Adenosin trifosfato. Molecula que almacena y transporta energia en la celula. Es el combustible celular."],
+    ["Balance hidrico","Relacion entre los liquidos que ingresan y los que salen del cuerpo. Herramienta fundamental en enfermeria."],
+    ["Bomba Na+/K+","Proteina de transporte activo que saca 3 iones Na+ y mete 2 K+ por cada ATP. Mantiene el gradiente electrico celular."],
+    ["Carbohidrato","Biomolecula formada por C, H y O. Principal fuente de energia rapida del cuerpo."],
+    ["Celula","Unidad estructural y funcional de todos los seres vivos."],
+    ["Citoplasma","Fluido gelatinoso que llena el interior de la celula y sostiene las organelas."],
+    ["Colageno","Proteina estructural mas abundante del cuerpo. Forma tendones, piel, huesos y es esencial para la cicatrizacion."],
+    ["Deshidratacion","Estado de deficiencia de agua corporal. Puede ser leve (1-2%), moderada (3-5%) o severa (mas de 6%)."],
+    ["Difusion","Movimiento de moleculas de mayor a menor concentracion, sin gasto de energia."],
+    ["Electrolito","Ion que conduce electricidad en solucion: sodio (Na+), potasio (K+), cloro (Cl-), calcio (Ca2+)."],
+    ["Enlace covalente","Union quimica en que dos atomos comparten uno o mas pares de electrones."],
+    ["Enlace ionico","Union quimica en que un atomo cede electrones a otro, formando iones de cargas opuestas."],
+    ["Enzima","Proteina que acelera reacciones quimicas (catalizador biologico) sin consumirse en el proceso."],
+    ["Gasometria arterial","Analisis de sangre que mide pH, pO2, pCO2 y bicarbonato. Fundamental para evaluar el equilibrio acido-base."],
+    ["Glucosa","Monosacárido. Principal fuente de energia para las celulas, especialmente el cerebro."],
+    ["Hemoglobina","Proteina de los globulos rojos que transporta oxigeno desde los pulmones a los tejidos."],
+    ["Homeostasis","Capacidad del organismo de mantener un ambiente interno estable a pesar de los cambios externos."],
+    ["Hormona","Molecula mensajera secretada por glandulas endocrinas que regula funciones a distancia via torrente sanguineo."],
+    ["Hipotonico","Solucion con menor concentracion de solutos que el plasma. Las celulas se hinchan en este medio."],
+    ["Hipertonico","Solucion con mayor concentracion de solutos que el plasma. Las celulas se deshidratan en este medio."],
+    ["Isotonico","Solucion con igual concentracion de solutos que el plasma. Las celulas no cambian de tamano."],
+    ["Lipido","Biomolecula hidrofobica (insoluble en agua). Incluye grasas, fosfolipidos, colesterol y hormonas esteroideas."],
+    ["Lisosoma","Organela que contiene enzimas digestivas. Degrada patogenos y desechos celulares."],
+    ["Membrana celular","Bicapa fosfolipidica que rodea la celula y regula el transporte de sustancias."],
+    ["Mitocondria","Organela que produce ATP mediante la respiracion celular aerobica. Central energetica de la celula."],
+    ["Mitosis","Division celular que produce dos celulas hijas identicas a la celula madre."],
+    ["Molecula","Union de dos o mas atomos mediante enlaces quimicos."],
+    ["Nucleo celular","Organela que contiene el ADN y dirige las funciones de la celula."],
+    ["Oligoelemento","Mineral necesario en muy pequenas cantidades: hierro, zinc, yodo, fluor, cobre, etc."],
+    ["Osmosis","Movimiento del agua a traves de una membrana semipermeable de menor a mayor concentracion de solutos."],
+    ["pH","Escala del 0 al 14 que mide la acidez o alcalinidad de una solucion. pH 7 = neutro."],
+    ["Proteina","Biomolecula formada por cadenas de aminoacidos. Tiene funciones estructurales, enzimaticas, de transporte y defensa."],
+    ["Retroalimentacion negativa","Mecanismo homeosta tico en que una desviacion activa una respuesta que la corrige y devuelve al rango normal."],
+    ["Tejido","Grupo de celulas similares con funcion comun. Los cuatro tipos basicos son: epitelial, muscular, nervioso y conectivo."],
+    ["Transporte activo","Movimiento de sustancias contra el gradiente de concentracion, usando energia (ATP) y proteinas transportadoras."],
+  ];
+  return sh("G","Glosario de terminos","Todos los conceptos clave en orden alfabetico")+
+  `<p style="color:#666;font-size:14px;margin-bottom:20px;font-family:system-ui,sans-serif">Usa este glosario como referencia mientras estudias cada tema.</p>`+
+  terms.map(([t,d])=>`<div class="glos-item"><div class="glos-term">${t}</div><div class="glos-def">${d}</div></div>`).join("");
+}
+
+const quizAll=[
+  {q:"Cual es el elemento mas abundante en el cuerpo humano (por masa)?",opts:["Carbono","Hidrogeno","Oxigeno","Nitrogeno"],ans:2,exp:"El oxigeno representa ~65% de la masa corporal, principalmente porque forma el agua (H2O) que constituye el 60% del cuerpo."},
+  {q:"En un enlace ionico:",opts:["Los atomos comparten electrones por igual","Un atomo cede electrones y el otro los recibe","Los electrones no participan","Solo ocurre entre gases nobles"],ans:1,exp:"En el enlace ionico, un atomo cede electrones (queda con carga positiva) y otro los recibe (queda con carga negativa). Los iones de cargas opuestas se atraen formando el enlace."},
+  {q:"Que porcentaje aproximado del cuerpo humano adulto es agua?",opts:["40%","50%","60%","80%"],ans:2,exp:"El cuerpo adulto es aproximadamente 60% agua. Los bebes tienen mas (~75%) y los ancianos menos (~50%)."},
+  {q:"El pH normal de la sangre arterial es:",opts:["6.8 - 7.0","7.0 - 7.2","7.35 - 7.45","7.5 - 7.8"],ans:2,exp:"La sangre arterial mantiene un pH muy estricto de 7.35 a 7.45. Por encima es alcalosis, por debajo es acidosis."},
+  {q:"Que biomolecula forma principalmente las membranas de todas las celulas?",opts:["Proteinas","Carbohidratos","Fosfolipidos (lipidos)","Acidos nucleicos"],ans:2,exp:"Las membranas celulares son bicapas fosfolipidicas. Los fosfolipidos tienen una cabeza hidrofilica y una cola hidrofobica que se organizan espontaneamente en bicapa en medios acuosos."},
+  {q:"Que organela produce la energia (ATP) en la celula?",opts:["El nucleo","El ribosoma","El aparato de Golgi","La mitocondria"],ans:3,exp:"La mitocondria realiza la respiracion celular aerobica: usa glucosa y O2 para producir ATP, el combustible que necesitan todas las funciones celulares."},
+  {q:"La osmosis es el movimiento de:",opts:["Solutos de menor a mayor concentracion","Agua a traves de una membrana semipermeable","Iones mediante transporte activo","Glucosa hacia el interior celular"],ans:1,exp:"La osmosis es el movimiento especifico del AGUA a traves de una membrana semipermeable, desde donde hay menos soluto hacia donde hay mas soluto."},
+  {q:"Que tipo de solucion IV no provoca cambios en el tamano de las celulas?",opts:["Hipotonica","Hipertonica","Isotonica","Todas provocan cambios"],ans:2,exp:"Una solucion isotonica tiene la misma concentracion de solutos que el plasma. No hay movimiento neto de agua hacia ni desde las celulas. El suero fisiologico (NaCl 0.9%) es el ejemplo clasico."},
+  {q:"Que tejido forma la piel y recubre las superficies internas del cuerpo?",opts:["Tejido muscular","Tejido nervioso","Tejido conectivo","Tejido epitelial"],ans:3,exp:"El tejido epitelial recubre superficies (piel) y cavidades (intestino, pulmones, vasos). Actua como barrera protectora y permite la absorcion y secrecion."},
+  {q:"La homeostasis es:",opts:["La muerte celular programada (apoptosis)","La capacidad del cuerpo de mantener un equilibrio interno estable","El transporte activo de nutrientes","La division celular para la reproduccion"],ans:1,exp:"La homeostasis es el conjunto de mecanismos que mantienen el ambiente interno del cuerpo dentro de rangos compatibles con la vida. Toda la medicina y la enfermeria buscan restaurarla cuando se pierde."},
 ];
 
-function renderNav() {
-  document.getElementById("topicNav").innerHTML = topics.map((t, i) =>
-    `<button class="topic-btn${i===0?' active':''}" onclick="showTopic(${i})">${t.num === 'quiz' ? t.label : t.num + '. ' + t.label}</button>`
-  ).join('');
-}
+let qS={i:0,s:0,a:false,d:false};
 
-function showTopic(idx) {
-  document.querySelectorAll('.topic-btn').forEach((b, i) => b.classList.toggle('active', i===idx));
-  renderTopic(idx);
-}
-
-function header(num, title) {
-  return `<div class="section-header"><div class="section-num">${num}</div><div class="section-title">${title}</div></div>`;
-}
-
-function renderTopic(idx) {
-  const c = document.getElementById('topicContent');
-  const t = topics[idx];
-  if (t.num === 'quiz') { renderQuiz(c); return; }
-  const fns = [renderT1,renderT2,renderT3,renderT4,renderT5,renderT6,renderT7,renderT8,renderT9,renderT10];
-  c.innerHTML = fns[idx]();
-}
-
-function renderT1() {
-  return `${header('1','La química de la vida')}
-  <div class="key-fact">El cuerpo humano está hecho de materia organizada químicamente. Todo lo vivo está compuesto por átomos y moléculas.</div>
-  <div class="card">
-    <div class="card-label">Conceptos clave</div>
-    <div class="concept-grid">
-      <div class="concept-item"><div class="icon">⚛️</div><div class="name">Átomo</div><div class="desc">Unidad mínima de la materia</div></div>
-      <div class="concept-item"><div class="icon">🔗</div><div class="name">Molécula</div><div class="desc">Unión de 2 o más átomos</div></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-label">Elementos principales del cuerpo</div>
-    <div class="concept-grid">
-      <div class="concept-item"><div class="icon">🖤</div><div class="name">Carbono (C)</div><div class="desc">Base de la vida orgánica</div></div>
-      <div class="concept-item"><div class="icon">💧</div><div class="name">Hidrógeno (H)</div><div class="desc">Forma el agua</div></div>
-      <div class="concept-item"><div class="icon">🌬️</div><div class="name">Oxígeno (O)</div><div class="desc">Respiración celular</div></div>
-      <div class="concept-item"><div class="icon">🌿</div><div class="name">Nitrógeno (N)</div><div class="desc">Forma proteínas y ADN</div></div>
-    </div>
-  </div>`;
-}
-
-function renderT2() {
-  return `${header('2','Enlaces químicos')}
-  <div class="key-fact">Los enlaces explican cómo se forman sales, medicamentos y moléculas del cuerpo.</div>
-  <div class="card">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div style="padding:14px;background:#EEEDFE;border-radius:8px">
-        <div style="font-size:14px;font-weight:600;color:#3C3489;margin-bottom:8px">Enlace covalente</div>
-        <div style="font-size:24px;text-align:center;margin:10px 0">⚛️ — ⚛️</div>
-        <div style="font-size:12px;color:#534AB7">Los átomos <b>comparten</b> electrones</div>
-        <div style="font-size:11px;color:#534AB7;margin-top:6px">Ej: agua (H₂O), glucosa</div>
-      </div>
-      <div style="padding:14px;background:#E1F5EE;border-radius:8px">
-        <div style="font-size:14px;font-weight:600;color:#085041;margin-bottom:8px">Enlace iónico</div>
-        <div style="font-size:24px;text-align:center;margin:10px 0">⚛️ → ⚛️</div>
-        <div style="font-size:12px;color:#0F6E56">Un átomo <b>cede</b>, otro <b>recibe</b> electrones</div>
-        <div style="font-size:11px;color:#0F6E56;margin-top:6px">Ej: sal de mesa (NaCl)</div>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-label">Ejercicio de memoria</div>
-    <p style="font-size:14px;color:#555;margin-bottom:10px">Completá en tu cabeza: "En el enlace covalente, los átomos ________ electrones. En el iónico, uno los ________ y otro los ________."</p>
-    <button class="btn" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Ver respuesta</button>
-    <div style="display:none;padding:10px;background:#EAF3DE;border-radius:8px;font-size:13px;color:#27500A">
-      <b>comparten / cede / recibe</b>
-    </div>
-  </div>`;
-}
-
-function renderT3() {
-  return `${header('3','El agua en el cuerpo')}
-  <div class="key-fact">El 60% del cuerpo es agua. Por eso la deshidratación puede ser muy grave en pacientes.</div>
-  <div class="card">
-    <div class="card-label">Funciones del agua</div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:#E6F1FB;border-radius:8px"><span style="font-size:18px">🚚</span><span style="font-size:13px;color:#0C447C">Transporta nutrientes y oxígeno por la sangre</span></div>
-      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:#E6F1FB;border-radius:8px"><span style="font-size:18px">🌡️</span><span style="font-size:13px;color:#0C447C">Regula la temperatura corporal (sudor, evaporación)</span></div>
-      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:#E6F1FB;border-radius:8px"><span style="font-size:18px">⚗️</span><span style="font-size:13px;color:#0C447C">Permite que ocurran reacciones químicas en las células</span></div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-label">Composición del cuerpo</div>
-    <div style="margin-top:8px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:4px"><span>Agua</span><span>60%</span></div>
-      <div style="height:16px;background:#eee;border-radius:8px;overflow:hidden;margin-bottom:10px"><div style="width:60%;height:100%;background:#378ADD;border-radius:8px"></div></div>
-      <div style="display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:4px"><span>Resto (proteínas, grasas, minerales)</span><span>40%</span></div>
-      <div style="height:16px;background:#eee;border-radius:8px;overflow:hidden"><div style="width:40%;height:100%;background:#97C459;border-radius:8px"></div></div>
-    </div>
-  </div>`;
-}
-
-function renderT4() {
-  return `${header('4','pH y equilibrio del cuerpo')}
-  <div class="key-fact">La sangre necesita mantenerse en un rango de pH muy estrecho: 7.35–7.45. Cualquier desvío es peligroso.</div>
-  <div class="card">
-    <div class="card-label">Escala de pH</div>
-    <div style="margin:10px 0">
-      <div class="ph-bar">
-        <div class="ph-marker" style="left:73.5%">
-          <div class="dot"></div>
-          <div class="ph-needle"></div>
-          <div class="ph-tag">Sangre 7.35–7.45</div>
-        </div>
-      </div>
-      <div class="ph-labels" style="margin-top:40px">
-        <span>0 – Ácido fuerte</span><span>7 – Neutro</span><span>14 – Alcalino</span>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div style="padding:12px;background:#FCEBEB;border-radius:8px">
-        <div style="font-size:13px;font-weight:600;color:#A32D2D;margin-bottom:6px">Acidosis</div>
-        <div style="font-size:12px;color:#791F1F">pH &lt; 7.35 — El cuerpo se vuelve demasiado ácido</div>
-        <div style="font-size:11px;color:#791F1F;margin-top:6px">Causas: insuficiencia renal, diabetes descompensada</div>
-      </div>
-      <div style="padding:12px;background:#E6F1FB;border-radius:8px">
-        <div style="font-size:13px;font-weight:600;color:#185FA5;margin-bottom:6px">Alcalosis</div>
-        <div style="font-size:12px;color:#0C447C">pH &gt; 7.45 — El cuerpo se vuelve demasiado alcalino</div>
-        <div style="font-size:11px;color:#0C447C;margin-top:6px">Causas: hiperventilación, vómitos prolongados</div>
-      </div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-label">Ejercicio</div>
-    <p style="font-size:14px;color:#555;margin-bottom:10px">Un paciente tiene pH sanguíneo de 7.28. ¿Qué condición presenta?</p>
-    <button class="btn" onclick="document.getElementById('ph-ans').style.display='block';this.style.display='none'">Revelar respuesta</button>
-    <div id="ph-ans" style="display:none;padding:10px;background:#FCEBEB;border-radius:8px;font-size:13px;color:#791F1F">
-      Presenta <b>acidosis</b>: su pH (7.28) está por debajo del rango normal (7.35–7.45). Necesita intervención médica urgente.
-    </div>
-  </div>`;
-}
-
-function renderT5() {
-  return `${header('5','Biomoléculas')}
-  <div class="key-fact">Las biomoléculas son las "piezas" con las que está construido todo organismo vivo.</div>
-  <div class="bio-grid">
-    <div class="bio-card carb"><div class="bio-name">Carbohidratos</div><div class="bio-fn">Energía rápida para células y cerebro<br><br>Ej: glucosa, almidón, glucógeno</div></div>
-    <div class="bio-card lip"><div class="bio-name">Lípidos</div><div class="bio-fn">Reserva energética y membranas celulares<br><br>Ej: grasas, colesterol, fosfolípidos</div></div>
-    <div class="bio-card prot"><div class="bio-name">Proteínas</div><div class="bio-fn">Enzimas, músculos y defensas (anticuerpos)<br><br>Ej: hemoglobina, insulina, actina</div></div>
-    <div class="bio-card acid"><div class="bio-name">Ácidos nucleicos</div><div class="bio-fn">Información genética y síntesis de proteínas<br><br>Ej: ADN, ARN</div></div>
-  </div>
-  <div class="card">
-    <div class="card-label">Ejercicio de asociación</div>
-    ${[['La hemoglobina que lleva O₂ en la sangre','Proteína'],['El glucógeno almacenado en el hígado','Carbohidrato'],['El ADN del núcleo celular','Ácido nucleico'],['Las membranas de las células','Lípido']].map(p=>`
-      <div style="margin-bottom:8px;padding:10px;background:#f7f6ff;border-radius:8px">
-        <div style="font-size:13px;color:#1a1a1a;margin-bottom:6px">${p[0]}</div>
-        <button class="btn" onclick="this.nextElementSibling.style.display='inline';this.style.display='none'">Ver →</button>
-        <span style="display:none;font-size:13px;font-weight:600;color:#534AB7">${p[1]}</span>
-      </div>`).join('')}
-  </div>`;
-}
-
-function renderT6() {
-  return `${header('6','La célula')}
-  <div class="key-fact">La célula es la unidad básica de la vida. El cuerpo humano tiene billones de células.</div>
-  <div class="card">
-    <div class="card-label">Estructura de la célula animal</div>
-    <svg viewBox="0 0 340 200" style="width:100%;margin:10px 0">
-      <ellipse cx="170" cy="100" rx="155" ry="88" fill="#EEEDFE" stroke="#534AB7" stroke-width="2.5"/>
-      <ellipse cx="160" cy="95" rx="38" ry="30" fill="#B5D4F4" stroke="#185FA5" stroke-width="1.5"/>
-      <text x="160" y="99" text-anchor="middle" font-size="11" fill="#0C447C" font-weight="600">Núcleo</text>
-      <ellipse cx="255" cy="70" rx="22" ry="14" fill="#C0DD97" stroke="#3B6D11" stroke-width="1.5"/>
-      <text x="255" y="74" text-anchor="middle" font-size="10" fill="#27500A">Mitocondria</text>
-      <text x="85" y="105" text-anchor="middle" font-size="10" fill="#534AB7">Citoplasma</text>
-      <text x="170" y="190" text-anchor="middle" font-size="11" fill="#3C3489" font-weight="600">Membrana celular</text>
-      <line x1="170" y1="185" x2="170" y2="175" stroke="#534AB7" stroke-width="1"/>
-    </svg>
-  </div>
-  <div class="card">
-    <div class="card-label">Funciones de cada parte</div>
-    ${[['Membrana celular','#EEEDFE','#3C3489','Controla qué entra y sale de la célula'],['Núcleo','#E6F1FB','#185FA5','Contiene el ADN y dirige las funciones celulares'],['Citoplasma','#f5f4f0','#444','Medio acuoso donde ocurren las reacciones'],['Mitocondria','#EAF3DE','#27500A','Produce la energía (ATP) que necesita la célula']].map(p=>`
-      <div style="display:flex;align-items:center;gap:10px;padding:8px;background:${p[1]};border-radius:8px;margin-bottom:6px">
-        <div style="font-size:13px;font-weight:600;color:${p[2]};min-width:130px">${p[0]}</div>
-        <div style="font-size:12px;color:${p[2]}">${p[3]}</div>
-      </div>`).join('')}
-  </div>`;
-}
-
-function renderT7() {
-  return `${header('7','Transporte celular')}
-  <div class="key-fact">Entender el transporte celular es clave para comprender cómo funcionan los medicamentos y sueros IV.</div>
-  <div class="transport-viz">
-    <div class="transport-item"><div class="t-name">Difusión</div><div class="t-arrow">→</div><div class="t-desc">Sustancias pasan de mayor a menor concentración. Sin energía.</div></div>
-    <div class="transport-item"><div class="t-name">Ósmosis</div><div class="t-arrow">💧→</div><div class="t-desc">El agua atraviesa una membrana semipermeable hacia donde hay más soluto.</div></div>
-    <div class="transport-item"><div class="t-name">Transp. activo</div><div class="t-arrow">⚡→</div><div class="t-desc">Requiere energía (ATP). Va contra el gradiente de concentración.</div></div>
-  </div>
-  <div class="card">
-    <div class="card-label">Ejercicio de casos clínicos</div>
-    ${[{caso:'Al poner suero fisiológico IV, el agua entra a las células para hidratar los tejidos.',tipo:'Ósmosis',color:'#E6F1FB',tc:'#185FA5'},{caso:'El oxígeno pasa de los pulmones a la sangre porque hay más O₂ en el alvéolo.',tipo:'Difusión',color:'#EAF3DE',tc:'#27500A'},{caso:'La bomba Na⁺/K⁺ de la neurona usa ATP para mover iones contra su gradiente.',tipo:'Transporte activo',color:'#EEEDFE',tc:'#3C3489'}].map(c=>`
-      <div style="margin-bottom:10px;padding:10px;background:#f7f6ff;border-radius:8px">
-        <p style="font-size:13px;color:#1a1a1a;margin-bottom:8px">${c.caso}</p>
-        <p style="font-size:12px;color:#666;margin-bottom:6px">¿Qué tipo de transporte es?</p>
-        <button class="btn" onclick="this.nextElementSibling.style.display='inline-block';this.style.display='none'">Ver →</button>
-        <span style="display:none;padding:4px 10px;background:${c.color};border-radius:8px;font-size:13px;font-weight:600;color:${c.tc}">${c.tipo}</span>
-      </div>`).join('')}
-  </div>`;
-}
-
-function renderT8() {
-  return `${header('8','Tejidos del cuerpo')}
-  <div class="key-fact">Las células se organizan en tejidos, y los tejidos en órganos. Hay 4 tipos básicos.</div>
-  <div class="tissue-grid">
-    <div class="tissue-item" style="border-left:3px solid #534AB7"><div class="tissue-name">Tejido epitelial</div><div class="tissue-ex">Recubre superficies y cavidades.<br>Ej: piel, intestino, pulmones</div></div>
-    <div class="tissue-item" style="border-left:3px solid #1D9E75"><div class="tissue-name">Tejido muscular</div><div class="tissue-ex">Genera movimiento.<br>Ej: músculo cardíaco, esquelético</div></div>
-    <div class="tissue-item" style="border-left:3px solid #378ADD"><div class="tissue-name">Tejido nervioso</div><div class="tissue-ex">Transmite señales eléctricas.<br>Ej: neuronas del cerebro</div></div>
-    <div class="tissue-item" style="border-left:3px solid #EF9F27"><div class="tissue-name">Tejido conectivo</div><div class="tissue-ex">Une y sostiene estructuras.<br>Ej: hueso, sangre, cartílago</div></div>
-  </div>
-  <div class="card">
-    <div class="card-label">Ejercicio: ¿Qué tejido es?</div>
-    ${[['El hueso que forma el esqueleto','Tejido conectivo'],['Las neuronas que llevan impulsos al cerebro','Tejido nervioso'],['La mucosa del estómago que secreta ácido','Tejido epitelial'],['El corazón que bombea sangre','Tejido muscular']].map(p=>`
-      <div style="margin-bottom:8px;padding:9px;background:#f7f6ff;border-radius:8px;display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:13px;color:#1a1a1a;flex:1">${p[0]}</span>
-        <button class="btn" style="font-size:12px;padding:4px 10px" onclick="this.nextElementSibling.style.display='inline';this.style.display='none'">Ver →</button>
-        <span style="display:none;font-size:12px;font-weight:600;color:#534AB7;margin-left:8px">${p[1]}</span>
-      </div>`).join('')}
-  </div>`;
-}
-
-function renderT9() {
-  return `${header('9','Sistemas del cuerpo')}
-  <div class="key-fact">Los sistemas son el núcleo de tu carrera en enfermería. Cada uno cumple funciones vitales y puede enfermar.</div>
-  <div class="card">
-    ${[{bg:'#EEEDFE',ic:'#534AB7',nm:'Sistema circulatorio',fn:'Bombea y distribuye sangre, nutrientes y oxígeno por todo el cuerpo'},{bg:'#E6F1FB',ic:'#185FA5',nm:'Sistema respiratorio',fn:'Lleva O₂ a la sangre y elimina CO₂ mediante la respiración'},{bg:'#EAF3DE',ic:'#27500A',nm:'Sistema digestivo',fn:'Descompone los alimentos y absorbe nutrientes esenciales'},{bg:'#FAEEDA',ic:'#633806',nm:'Sistema nervioso',fn:'Controla y coordina todas las funciones del cuerpo'},{bg:'#E1F5EE',ic:'#085041',nm:'Sistema urinario',fn:'Filtra la sangre y elimina desechos a través de la orina'}].map(s=>`
-      <div class="system-item">
-        <div class="sys-icon" style="background:${s.bg};color:${s.ic};font-size:14px;font-weight:600">✦</div>
-        <div><div class="sys-name">${s.nm}</div><div class="sys-fn">${s.fn}</div></div>
-      </div>`).join('')}
-  </div>`;
-}
-
-function renderT10() {
-  return `${header('10','Homeostasis')}
-  <div class="key-fact">Cuando el cuerpo no logra mantener el equilibrio interno, aparece la enfermedad. Toda la medicina busca restablecer la homeostasis.</div>
-  <div class="card">
-    <div class="card-label">El ciclo de retroalimentación</div>
-    <div class="homeo-loop">
-      <div class="homeo-box">Cambio en el cuerpo</div><div class="homeo-arrow">→</div>
-      <div class="homeo-box">Receptor detecta</div><div class="homeo-arrow">→</div>
-      <div class="homeo-box">Centro de control</div><div class="homeo-arrow">→</div>
-      <div class="homeo-box">Respuesta correctora</div>
-      <div style="width:100%;text-align:center;padding:6px 0;font-size:20px;color:#888">↺ Se repite continuamente</div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-label">Ejemplos de homeostasis</div>
-    ${[{v:'Temperatura',n:'36.5–37.5 °C',a:'Fiebre',b:'Hipotermia'},{v:'Glucosa en sangre',n:'70–100 mg/dL',a:'Hiperglucemia',b:'Hipoglucemia'},{v:'Presión arterial',n:'120/80 mmHg',a:'Hipertensión',b:'Hipotensión'}].map(e=>`
-      <div style="margin-bottom:10px;padding:10px;background:#f7f6ff;border-radius:8px">
-        <div style="font-size:14px;font-weight:600;color:#1a1a1a;margin-bottom:8px">${e.v}</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <span style="padding:4px 8px;background:#FCEBEB;border-radius:8px;font-size:11px;color:#791F1F">↑ ${e.a}</span>
-          <span style="padding:4px 8px;background:#EAF3DE;border-radius:8px;font-size:11px;color:#27500A">Normal: ${e.n}</span>
-          <span style="padding:4px 8px;background:#E6F1FB;border-radius:8px;font-size:11px;color:#0C447C">↓ ${e.b}</span>
-        </div>
-      </div>`).join('')}
-  </div>
-  <div class="card" style="background:#f7f6ff;text-align:center">
-    <p style="font-size:14px;color:#333;margin-bottom:12px">¡Terminaste todos los temas! Ahora ponete a prueba.</p>
-    <button class="btn primary" onclick="showTopic(10)">Ir a la evaluación final →</button>
-  </div>`;
-}
-
-let quizState = { idx: 0, score: 0, answered: false, done: false };
-
-function renderQuiz(container) {
-  if (quizState.done) {
-    const pct = Math.round((quizState.score / quizAll.length) * 100);
-    let msg = pct >= 80 ? "¡Excelente trabajo! Estás muy bien preparado/a." : pct >= 60 ? "Buen esfuerzo. Repasá los temas que fallaste." : "Seguí estudiando, ¡vas a lograrlo!";
-    container.innerHTML = `${header('📝','Evaluación final')}
-    <div class="card">
+function tQ(){
+  if(qS.d){
+    const p=Math.round(qS.s/quizAll.length*100);
+    const m=p>=80?"Excelente! Dominas los conceptos fundamentales.":p>=60?"Buen trabajo. Repasa los temas donde fallaste.":"Segui estudiando los temas. Cada repaso suma.";
+    return sh("Q","Evaluacion final","10 preguntas para evaluar todo lo aprendido")+`
+    <div style="background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:20px">
       <div class="score-box">
-        <div class="score-num">${quizState.score}/${quizAll.length}</div>
-        <div class="score-label">${pct}% de respuestas correctas</div>
-        <div class="score-msg">${msg}</div>
-        <div style="margin-top:18px">
-          <button class="btn primary" onclick="quizState={idx:0,score:0,answered:false,done:false};renderQuiz(document.getElementById('topicContent'))">Reintentar</button>
+        <div class="score-num">${qS.s}/${quizAll.length}</div>
+        <div class="score-label">${p}% de respuestas correctas</div>
+        <div class="score-msg">${m}</div>
+        <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn primary" onclick="qS={i:0,s:0,a:false,d:false};showTopic(11)">Reintentar</button>
+          <button class="btn" onclick="showTopic(10)">Ver glosario</button>
         </div>
       </div>
-    </div>`;
-    return;
-  }
-  const q = quizAll[quizState.idx];
-  container.innerHTML = `${header('📝','Evaluación final')}
-  <div class="card">
-    <div style="font-size:12px;color:#666;margin-bottom:10px">Pregunta ${quizState.idx+1} de ${quizAll.length} — Puntaje: ${quizState.score}</div>
-    <div style="height:6px;background:#eee;border-radius:3px;margin-bottom:16px;overflow:hidden">
-      <div style="width:${(quizState.idx/quizAll.length*100)}%;height:100%;background:#534AB7;border-radius:3px;transition:width 0.3s"></div>
+    </div>`;}
+  const q=quizAll[qS.i];
+  return sh("Q","Evaluacion final","10 preguntas para evaluar todo lo aprendido")+`
+  <div style="background:#fff;border:1px solid #e0e0e0;border-radius:10px;padding:20px;font-family:system-ui,sans-serif">
+    <div style="font-size:12px;color:#666;margin-bottom:8px">Pregunta ${qS.i+1} de ${quizAll.length} — Puntaje: ${qS.s}</div>
+    <div style="height:6px;background:#eee;border-radius:3px;margin-bottom:18px;overflow:hidden">
+      <div style="width:${qS.i/quizAll.length*100}%;height:100%;background:#3C3489;border-radius:3px"></div>
     </div>
     <div class="quiz-q">${q.q}</div>
-    <div class="quiz-options">
-      ${q.opts.map((o,i)=>`<button class="quiz-opt" id="qopt${i}" onclick="answerQuiz(${i})">${o}</button>`).join('')}
-    </div>
-    <div class="quiz-feedback" id="qfeedback"></div>
-    <div class="quiz-nav">
-      <span></span>
-      <button class="btn primary" id="qnextbtn" style="display:none" onclick="nextQ()">Siguiente →</button>
-    </div>
-  </div>`;
-}
+    <div class="quiz-options">${q.opts.map((o,i)=>`<button class="quiz-opt" id="qo${i}" onclick="ansQ(${i})">${o}</button>`).join("")}</div>
+    <div class="quiz-feedback" id="qfb"></div>
+    <div class="quiz-nav"><button class="btn primary" id="qnb" style="display:none" onclick="nextQ()">Siguiente</button></div>
+  </div>`;}
 
-function answerQuiz(selected) {
-  if (quizState.answered) return;
-  quizState.answered = true;
-  const q = quizAll[quizState.idx];
-  document.querySelectorAll('.quiz-opt').forEach((o,i) => {
-    o.classList.add('disabled');
-    if (i === q.ans) o.classList.add('correct');
-    else if (i === selected) o.classList.add('wrong');
+function ansQ(sel){
+  if(qS.a)return;
+  qS.a=true;
+  const q=quizAll[qS.i];
+  document.querySelectorAll(".quiz-opt").forEach((o,i)=>{
+    o.classList.add("disabled");
+    if(i===q.ans)o.classList.add("correct");
+    else if(i===sel)o.classList.add("wrong");
   });
-  const fb = document.getElementById('qfeedback');
-  if (selected === q.ans) { quizState.score++; fb.textContent = "✓ Correcto. " + q.exp; fb.className = "quiz-feedback show ok"; }
-  else { fb.textContent = "✗ Incorrecto. " + q.exp; fb.className = "quiz-feedback show fail"; }
-  document.getElementById('qnextbtn').style.display = 'block';
+  const fb=document.getElementById("qfb");
+  if(sel===q.ans){qS.s++;fb.textContent="Correcto. "+q.exp;fb.className="quiz-feedback show ok";}
+  else{fb.textContent="Incorrecto. "+q.exp;fb.className="quiz-feedback show fail";}
+  document.getElementById("qnb").style.display="block";
 }
 
-function nextQ() {
-  quizState.idx++;
-  quizState.answered = false;
-  if (quizState.idx >= quizAll.length) quizState.done = true;
-  renderQuiz(document.getElementById('topicContent'));
+function nextQ(){
+  qS.i++;qS.a=false;
+  if(qS.i>=quizAll.length)qS.d=true;
+  showTopic(11);
 }
 
-renderNav();
-renderTopic(0);
+renderNav();showTopic(0);
 </script>
 </body>
 </html>
